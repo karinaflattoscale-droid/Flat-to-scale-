@@ -167,7 +167,7 @@ details.is-na .sec-title h3{text-decoration:line-through;color:var(--muted)}
 <main><div class="wrap">
   <section class="panel" aria-labelledby="start-h">
     <h2 id="start-h" style="font-size:1.05rem">How it works</h2>
-    <p class="muted" style="margin:6px 0 12px">Complete the 13 sections in order. Tap <strong>Next section</strong> at the end of each one. Empty fields are not printed. Your answers are saved as you type.</p>
+    <p class="muted" style="margin:6px 0 12px">Complete the 13 sections in order. Select <strong>Next section</strong> at the end of each one. Empty fields are not printed. Your answers are saved as you type.</p>
     <div class="row">
       <button type="button" class="btn solid" id="toBook">See my Welcome Book</button>
       <button type="button" class="btn" id="reset">Reset</button>
@@ -348,7 +348,7 @@ function render(){
     d.innerHTML=`<summary><span class="sec-title"><svg class="chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M9 6l6 6-6 6"/></svg><span class="num-badge">${i+1}</span><h3>${esc(sec.name)}</h3></span>
       <span class="sec-count ${secDone(sec)?"done":""}" data-count="${sec.id}">${na?"Left out":secDone(sec)?"✓ "+n+" of "+sec.fields.length+" filled":"To do"}</span></summary>
       <div class="sec-body">${sec.note?`<p class="sec-note">${esc(sec.note)}</p>`:""}
-      ${REQ.has(sec.id)?"":`<div class="na-row"><button type="button" class="na-btn" data-na="${sec.id}" aria-pressed="${na}">N/A</button><span>${na?"Not applicable: this section is excluded from the Welcome Book.":"Not applicable to your property? Tap N/A to exclude this section."}</span></div>`}
+      ${REQ.has(sec.id)?"":`<div class="na-row"><button type="button" class="na-btn" data-na="${sec.id}" aria-pressed="${na}">N/A</button><span>${na?"Not applicable: this section is excluded from the Welcome Book.":"Not applicable to this property? Select N/A to exclude this section."}</span></div>`}
       ${na?"":`<div class="grid2">${sec.fields.map(fieldHTML).join("")}</div>`}
       <div class="row" style="justify-content:flex-end"><button type="button" class="btn solid" data-next="${i}">${i<SECTIONS.length-1?"Next section: "+esc(SECTIONS[i+1].name)+" \u203a":"See my Welcome Book \u203a"}</button></div></div>`;
     d.addEventListener("toggle",()=>{state.open[sec.id]=d.open;
