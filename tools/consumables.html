@@ -107,7 +107,7 @@ tr.is-na .iname{text-decoration:line-through}
 }
 body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 input,select,textarea{-webkit-user-select:text;user-select:text}
-@media print{body>*{display:none!important}body::after{content:"Printing is turned off for this checklist. Flat to Scale members' use only.";display:block;padding:40px;font:16px sans-serif}}
+@media print{body>*{display:none!important}body::after{content:"Printing is disabled for this checklist. Flat to Scale members' use only.";display:block;padding:40px;font:16px sans-serif}}
 </style>
 </head>
 <body>
@@ -120,13 +120,13 @@ input,select,textarea{-webkit-user-select:text;user-select:text}
 
 <main><div class="wrap">
   <section class="panel" aria-labelledby="setup-h">
-    <h2 id="setup-h" style="font-size:1.05rem;margin-bottom:12px">Your unit</h2>
+    <h2 id="setup-h" style="font-size:1.05rem;margin-bottom:12px">Property details</h2>
     <div class="setup">
-      <div class="field" style="grid-column:span 2;min-width:0"><label for="unit">Unit name</label><input id="unit" placeholder="e.g. Maple St, apt 4B"></div>
+      <div class="field" style="grid-column:span 2;min-width:0"><label for="unit">Property name</label><input id="unit" placeholder="e.g. Maple St, apt 4B"></div>
       <div class="field"><label for="bedrooms">Bedrooms</label>
         <select id="bedrooms"><option value="0">Studio</option><option value="1" selected>1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option></select></div>
       <div class="field"><label for="baths">Bathrooms</label><input id="baths" type="number" min="1" max="6" value="1"></div>
-      <div class="field"><label for="guests">Max guests</label><input id="guests" type="number" min="1" max="16" value="2"></div>
+      <div class="field"><label for="guests">Maximum occupancy</label><input id="guests" type="number" min="1" max="16" value="2"></div>
     </div>
     <div class="summary">
       <div class="bar" aria-hidden="true"><span id="totbar" style="width:0"></span></div>
@@ -137,22 +137,22 @@ input,select,textarea{-webkit-user-select:text;user-select:text}
         <button type="button" data-filter="all" aria-pressed="true">All items</button>
         <button type="button" data-filter="missing" aria-pressed="false">Outstanding</button>
       </div>
-      <button type="button" class="btn" id="reset">Start over</button>
+      <button type="button" class="btn" id="reset">Reset</button>
     </div>
-    <div class="pending"><span>&#9432;</span><span><strong>Quantities are suggested starting points for Zebo to confirm.</strong> They cover the first stock-up before move-in. <strong>No restocking during a 90+ night stay</strong>, unless agreed with the guest in advance or decided on the spot.</span></div>
+    <div class="pending"><span>&#9432;</span><span><strong>Quantities are suggested starting points for Zebo to confirm.</strong> They cover the initial stocking before move-in. <strong>No restocking during a 90+ night stay</strong>, unless agreed with the guest in advance or approved by the host.</span></div>
   </section>
 
   <div class="sections" id="sections"></div>
 
   <section class="panel" aria-labelledby="prot-h" style="margin-top:18px;border-left:4px solid var(--teal)">
     <h2 id="prot-h" style="font-size:1.05rem">One group at a time</h2>
-    <p style="margin:6px 0 0;color:var(--muted);font-size:.92rem">Open a group to record current stock and see what is outstanding. Only one group opens at a time. To protect Flat to Scale's lists, this checklist can't be copied, printed or saved as a whole.</p>
+    <p style="margin:6px 0 0;color:var(--muted);font-size:.92rem">Open a group to record current stock and see what is outstanding. Only one group opens at a time. To protect Flat to Scale's lists, this checklist cannot be copied, printed or saved as a whole.</p>
   </section>
 
   <div class="foot">
-    <div><strong>How quantities work:</strong> "per guest" uses max guests, "per bedroom" uses bedrooms (a studio counts as one), "per bathroom" uses bathrooms. Bins are the kitchen bin plus one in each bathroom.</div>
-    <div><strong>N/A (not applicable):</strong> tap it on any item your unit does not need, for example dishwasher pods when there is no dishwasher. It is left out of the count and the shopping list; tap again to bring it back.</div>
-    <div>Furniture, linen, towels and kitchenware are in the <em>Furnishing and inventory checklist</em>. Your counts are saved in this browser only.</div>
+    <div><strong>How quantities work:</strong> "per guest" uses maximum occupancy, "per bedroom" uses bedrooms (a studio counts as one), "per bathroom" uses bathrooms. Bins are the kitchen bin plus one in each bathroom.</div>
+    <div><strong>N/A (not applicable):</strong> select it for any item the property does not require, for example dishwasher pods when there is no dishwasher. It is excluded from the count and the shopping list; select it again to restore it.</div>
+    <div>Furniture, linen, towels and kitchenware are in the <em>Furnishing and Inventory Checklist</em>. Entries are saved on this device only.</div>
     <div>&copy; 2026 Flat to Scale. For members' own use. Do not copy, share or resell.</div>
     <div class="disc"><strong>Disclaimer.</strong> The information provided by Flat to Scale is for general educational purposes and is based on our experience in the furnished housing industry. It is not legal, tax, accounting, financial, or investment advice, and it does not create a professional-client relationship. Every property, market, and business is different. Examples and results discussed are not guarantees of future performance; actual outcomes depend on many factors, including location, costs, regulations, demand, and how a business is operated. Before making a decision, verify the information for your situation and consult qualified professionals where appropriate. Laws and market conditions can change.</div>
   </div>
@@ -160,11 +160,11 @@ input,select,textarea{-webkit-user-select:text;user-select:text}
 
 <div class="dialog" id="confirm" hidden role="dialog" aria-modal="true" aria-labelledby="confirm-h">
   <div class="panel">
-    <h2 id="confirm-h" style="font-size:1.05rem">Start over?</h2>
-    <p style="margin:0;color:var(--muted)">This clears every count, N/A choice and the unit details on this device.</p>
+    <h2 id="confirm-h" style="font-size:1.05rem">Reset this checklist?</h2>
+    <p style="margin:0;color:var(--muted)">This clears every count, N/A choice and the property details on this device.</p>
     <div style="display:flex;gap:8px;justify-content:flex-end">
       <button type="button" class="btn" id="cancel">Cancel</button>
-      <button type="button" class="btn solid" id="doreset">Clear everything</button>
+      <button type="button" class="btn solid" id="doreset">Reset</button>
     </div>
   </div>
 </div>
@@ -193,7 +193,7 @@ const SECTIONS=[
   ["foil","Foil and plastic wrap","1 of each",fixed(1),"each"],
   ["filt","Coffee filters","1 pack",fixed(1),"pack","if drip coffee maker"]
  ]},
- {id:"pantry",name:"Starter pantry",note:"A small welcome supply so the guest can make coffee and cook on day one.",items:[
+ {id:"pantry",name:"Starter pantry",note:"A welcome supply so the guest can make coffee and prepare a meal on arrival.",items:[
   ["coffee","Coffee","1 bag",fixed(1),"bag"],
   ["tea","Tea","1 box",fixed(1),"box"],
   ["sugar","Sugar","1 per unit",fixed(1),""],
@@ -238,7 +238,7 @@ function render(){
       if(na||have>=need) sDone++;
       const st=na?["no","Not applicable"]:have>=need?["ok","Done"]:have>0?["part",(need-have)+" to get"]:["no","To get"];
       if(filter==="missing"&&(na||have>=need)) return; shown++;
-      rows+=`<tr class="${na?'is-na':have>=need?'is-ok':''}"><td><span class="iname">${name}</span>${tag?`<span class="tag">${tag}</span>`:""}<button type="button" class="na-btn" data-na="${id}" aria-pressed="${na}" aria-label="${name}: not applicable">N/A</button><span class="rule">${na?"Not applicable to this unit":rule}</span></td>
+      rows+=`<tr class="${na?'is-na':have>=need?'is-ok':''}"><td><span class="iname">${name}</span>${tag?`<span class="tag">${tag}</span>`:""}<button type="button" class="na-btn" data-na="${id}" aria-pressed="${na}" aria-label="${name}: not applicable">N/A</button><span class="rule">${na?"Not applicable to this property":rule}</span></td>
         <td class="num need">${na?"&ndash;":need}</td>
         <td class="num"><input class="have" type="number" min="0" max="999" inputmode="numeric" data-id="${id}" value="${na?"":state.have[id]??""}" placeholder="${na?"":"0"}" aria-label="Have: ${name}" ${na?"disabled":""}></td>
         <td class="st"><span class="status ${st[0]}">${st[1]}</span></td></tr>`;
@@ -246,10 +246,10 @@ function render(){
     totItems+=sec.items.length; totDone+=sDone;
     const pct=Math.round(100*sDone/sec.items.length);
     d.innerHTML=`<summary><span class="sec-title"><svg class="chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M9 6l6 6-6 6"/></svg><h3>${sec.name}</h3></span>
-      <span class="sec-count ${sDone===sec.items.length?'done':''}">${sDone} of ${sec.items.length} done</span>
+      <span class="sec-count ${sDone===sec.items.length?'done':''}">${sDone} of ${sec.items.length} complete</span>
       <span class="bar" aria-hidden="true"><span style="width:${pct}%"></span></span></summary>
       ${sec.note?`<p class="sec-note">${sec.note}</p>`:""}
-      ${shown?`<table><thead><tr><th>Item</th><th class="num">Need</th><th class="num">Have</th><th class="st">Status</th></tr></thead><tbody>${rows}</tbody></table>`:`<div class="empty">Everything in this group is done.</div>`}`;
+      ${shown?`<table><thead><tr><th>Item</th><th class="num">Need</th><th class="num">Have</th><th class="st">Status</th></tr></thead><tbody>${rows}</tbody></table>`:`<div class="empty">All items in this group are complete.</div>`}`;
     d.addEventListener("toggle",()=>{state.open[sec.id]=d.open;
       if(d.open){SECTIONS.forEach(s=>{if(s.id!==sec.id)state.open[s.id]=false});host.querySelectorAll("details.sec").forEach(x=>{if(x!==d)x.open=false});}
       save()});
@@ -284,11 +284,11 @@ $("doreset").addEventListener("click",()=>{state={unit:"",bedrooms:1,baths:1,gue
 document.addEventListener("keydown",e=>{if(e.key==="Escape")$("confirm").hidden=true});
 function toast(m){const t=$("toast");t.textContent=m;t.hidden=false;clearTimeout(toast.h);toast.h=setTimeout(()=>t.hidden=true,1800)}
 // Protection (Zebo, Nov 17): no copying, selecting, printing or saving the list
-document.addEventListener("copy",e=>{if(!e.target.closest||!e.target.closest("input")){e.preventDefault();toast("Copying is turned off for this checklist")}});
+document.addEventListener("copy",e=>{if(!e.target.closest||!e.target.closest("input")){e.preventDefault();toast("Copying is disabled for this checklist")}});
 document.addEventListener("cut",e=>{if(!e.target.closest||!e.target.closest("input"))e.preventDefault()});
 document.addEventListener("contextmenu",e=>{if(!e.target.closest("input"))e.preventDefault()});
 document.addEventListener("selectstart",e=>{if(!(e.target.closest&&e.target.closest("input")))e.preventDefault()});
-document.addEventListener("keydown",e=>{if((e.ctrlKey||e.metaKey)&&["p","s","a","c","x"].includes(e.key.toLowerCase())&&!(e.target.closest&&e.target.closest("input")&&e.key.toLowerCase()!=="p"&&e.key.toLowerCase()!=="s")){e.preventDefault();toast(e.key.toLowerCase()==="p"?"Printing is turned off for this checklist":"Copying is turned off for this checklist")}});
+document.addEventListener("keydown",e=>{if((e.ctrlKey||e.metaKey)&&["p","s","a","c","x"].includes(e.key.toLowerCase())&&!(e.target.closest&&e.target.closest("input")&&e.key.toLowerCase()!=="p"&&e.key.toLowerCase()!=="s")){e.preventDefault();toast(e.key.toLowerCase()==="p"?"Printing is disabled for this checklist":"Copying is disabled for this checklist")}});
 syncInputs(); render();
 
 if(window.parent!==window){
