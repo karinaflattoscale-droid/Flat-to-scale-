@@ -117,7 +117,7 @@ details[open] .chev{transform:rotate(90deg)}
   <h1>Property Onboarding and Listing Checklist</h1>
   <p>A single record of the property: size, light and exposure, waste disposal, parking, building and community amenities, and the details a 90+ night guest expects. The listing description at the bottom is generated from your answers.</p>
   <span class="draft">Draft v0.3 for Zebo's review</span>
-  <p style="font-size:.92rem">Items marked <strong style="color:#fff">LISTING</strong> feed the listing draft. Items marked <strong style="color:#fff">PRIVATE</strong> are for you and your team only and never appear in the listing. Tap <strong style="color:#fff">N/A</strong> on anything that does not apply to your unit and it is skipped.</p>
+  <p style="font-size:.92rem">Items marked <strong style="color:#fff">LISTING</strong> feed the listing draft. Items marked <strong style="color:#fff">PRIVATE</strong> are for internal use only and never appear in the listing. Tap <strong style="color:#fff">N/A</strong> for any item that does not apply to the property; it is excluded.</p>
 </div></header>
 
 <main><div class="wrap">
@@ -130,10 +130,10 @@ details[open] .chev{transform:rotate(90deg)}
     <div class="tools">
       <div class="seg" role="group" aria-label="Show">
         <button type="button" data-filter="all" aria-pressed="true">All items</button>
-        <button type="button" data-filter="missing" aria-pressed="false">Still to fill in</button>
+        <button type="button" data-filter="missing" aria-pressed="false">Outstanding</button>
       </div>
       <button type="button" class="btn" id="expand">Open all sections</button>
-      <button type="button" class="btn" id="loadSample">Load sample listing</button>
+      <button type="button" class="btn" id="loadSample">Load sample property</button>
       <button type="button" class="btn" id="reset">Start blank</button>
     </div>
     <div class="sample" id="sampleNote" hidden><span>&#9432;</span><span><strong>You are viewing the sample property</strong>, a fictitious two-bedroom apartment provided as a worked example. Replace any answer with your property's details, or select <em>Start blank</em>.</span></div>
@@ -159,9 +159,9 @@ details[open] .chev{transform:rotate(90deg)}
   </section>
 
   <div class="foot">
-    <div><strong>Where this fits:</strong> buying and counting furniture is in the <em>Furnishing and inventory checklist</em>. Setting up internet and utility accounts is in <em>Utilities and WiFi setup</em>. This checklist records where things are and what the guest needs to know.</div>
-    <div><strong>N/A (not applicable):</strong> tap it on any item that does not apply, for example EV charging or a mailbox. It counts as done and stays out of the listing draft; tap again to bring it back.</div>
-    <div>Your answers are saved in this browser only.</div>
+    <div><strong>Related tools:</strong> furniture purchasing and inventory are covered in the <em>Furnishing and Inventory Checklist</em>. Internet and utility account set-up is covered in the <em>Utilities and Wi-Fi Setup Checklist</em>. This checklist records key locations and the information the guest requires.</div>
+    <div><strong>N/A (not applicable):</strong> select it for any item that does not apply, for example EV charging or a mailbox. It counts as complete and is excluded from the listing draft; select it again to restore it.</div>
+    <div>Entries are saved on this device only.</div>
     <div>&copy; 2026 Flat to Scale. For members' own use. Do not copy, share or resell.</div>
     <div class="disc"><strong>Disclaimer.</strong> The information provided by Flat to Scale is for general educational purposes and is based on our experience in the furnished housing industry. It is not legal, tax, accounting, financial, or investment advice, and it does not create a professional-client relationship. Every property, market, and business is different. Examples and results discussed are not guarantees of future performance; actual outcomes depend on many factors, including location, costs, regulations, demand, and how a business is operated. Before making a decision, verify the information for your situation and consult qualified professionals where appropriate. Laws and market conditions can change.</div>
   </div>
@@ -186,7 +186,7 @@ details[open] .chev{transform:rotate(90deg)}
 const AMEN_OPTS=["Not available","In the unit","In the building","In the community"];
 const SECTIONS=[
  {id:"basics",name:"Unit basics",fields:[
-  {k:"nick",t:"text",l:"Unit nickname",h:"How you and your team refer to it",prv:1},
+  {k:"nick",t:"text",l:"Internal property name",h:"Used internally by the host and the housekeeping team",prv:1},
   {k:"addr",t:"text",l:"Full address and unit number",prv:1},
   {k:"area",t:"text",l:"Neighborhood or area name",h:"Used in the listing title",lst:1},
   {k:"ptype",t:"sel",l:"Property type",o:["Apartment","Condo","Townhouse","House","Guest house or ADU"],lst:1},
@@ -194,14 +194,14 @@ const SECTIONS=[
   {k:"floor",t:"text",l:"Floor",h:"e.g. 3rd of 4, or ground floor",lst:1},
   {k:"elev",t:"sel",l:"Elevator",o:["Yes","No"],lst:1},
   {k:"bedrooms",t:"sel",l:"Bedrooms",o:["Studio","1","2","3","4","5"],lst:1},
-  {k:"beds",t:"text",l:"Beds and sizes",h:"e.g. queen in main, full in second",lst:1},
+  {k:"beds",t:"text",l:"Beds and sizes",h:"e.g. queen in primary bedroom, full in second bedroom",lst:1},
   {k:"baths",t:"sel",l:"Bathrooms",o:["1","1.5","2","2.5","3","3.5"],lst:1},
   {k:"guests",t:"num",l:"Max guests",lst:1},
   {k:"work",t:"sel",l:"Dedicated workspace",o:["Yes, desk and chair","Dining table only","No"],lst:1},
   {k:"built",t:"text",l:"Year built or last renovated",h:"Optional"},
   {k:"best",t:"multi",l:"Best suited for",o:["Traveling nurses","Corporate stays","Relocation","Insurance housing","Students and interns","Remote workers"],lst:1,w:1}
  ]},
- {id:"light",name:"Light and exposure",note:"Exposure is the direction the windows face. A compass app on your phone, held at the main window, gives it in seconds.",fields:[
+ {id:"light",name:"Light and exposure",note:"Exposure is the direction the windows face. Confirm it with a compass app held at the main window.",fields:[
   {k:"faces",t:"multi",l:"Windows face",o:["North","East","South","West"],lst:1},
   {k:"mainface",t:"text",l:"Main living area faces",h:"e.g. south-west"},
   {k:"sun",t:"sel",l:"Sunlight",o:["Morning sun","Afternoon sun","Sun most of the day","Bright but no direct sun","Low light"],lst:1},
@@ -213,16 +213,16 @@ const SECTIONS=[
  {id:"access",name:"Arrival and access",fields:[
   {k:"entry",t:"sel",l:"Unit entry",o:["Smart lock with code","Keypad lock","Lockbox with key","Key handover in person","Front desk or concierge"],lst:1},
   {k:"bldg",t:"text",l:"Building entry",h:"Fob, gate code, buzzer",prv:1},
-  {k:"keys",t:"text",l:"Spare keys and fobs: how many, where kept",prv:1},
-  {k:"mail",t:"text",l:"Mailbox location and key",h:"Guests staying 90+ nights get mail"},
+  {k:"keys",t:"text",l:"Spare keys and fobs: quantity and storage location",prv:1},
+  {k:"mail",t:"text",l:"Mailbox location and key",h:"Guests staying 90+ nights receive mail"},
   {k:"pkg",t:"text",l:"Package delivery spot",h:"Lockers, mailroom, front door",lst:1},
-  {k:"arrive",t:"area",l:"Arrival directions",h:"Which door, which elevator, how to find the unit",w:1}
+  {k:"arrive",t:"area",l:"Arrival directions",h:"Entrance, elevator and route to the unit",w:1}
  ]},
- {id:"trash",name:"Trash and recycling",note:"The question guests ask most in the first week. Write it so someone who has never seen the building can find it.",fields:[
+ {id:"trash",name:"Trash and recycling",note:"The most frequent guest question in the first week. Describe it clearly enough for a first-time visitor to the building.",fields:[
   {k:"trashloc",t:"text",l:"Where the trash goes",h:"e.g. chute next to the elevator on every floor",lst:1,w:1},
   {k:"recyc",t:"text",l:"Where recycling goes",lst:1,w:1},
-  {k:"pickup",t:"text",l:"Pickup days and hours",h:"Include any hours the chute or room is closed"},
-  {k:"bulky",t:"text",l:"Large items and boxes",h:"Who to call, where to leave them"},
+  {k:"pickup",t:"text",l:"Collection days and hours",h:"Include any hours when the chute or room is closed"},
+  {k:"bulky",t:"text",l:"Large items and boxes",h:"Contact and drop-off location"},
   {k:"compost",t:"sel",l:"Compost",o:["Yes","No"]},
   {k:"inbins",t:"text",l:"Bins inside the unit",h:"e.g. kitchen trash, recycling, bathroom"}
  ]},
@@ -233,9 +233,9 @@ const SECTIONS=[
   {k:"guestpark",t:"text",l:"Visitor parking",lst:1},
   {k:"ev",t:"text",l:"EV charging",h:"Leave blank if none",lst:1},
   {k:"bike",t:"text",l:"Bike storage",lst:1},
-  {k:"transit",t:"text",l:"Nearest transit and walk time",lst:1,w:1}
+  {k:"transit",t:"text",l:"Nearest public transport and walking time",lst:1,w:1}
  ]},
- {id:"amen",name:"Building and community amenities",note:"For each one, say if it exists and exactly where it is. Include hours and how to get in.",fields:[
+ {id:"amen",name:"Building and community amenities",note:"For each amenity, record availability, exact location, hours and access.",fields:[
   {k:"a_laundry",t:"amen",l:"Washer and dryer",lst:1},
   {k:"a_gym",t:"amen",l:"Gym",lst:1},
   {k:"a_pool",t:"amen",l:"Pool or hot tub",lst:1},
@@ -245,35 +245,35 @@ const SECTIONS=[
   {k:"a_storage",t:"amen",l:"Guest storage",lst:1},
   {k:"a_office",t:"amen",l:"Leasing or management office",lst:1}
  ]},
- {id:"systems",name:"Where things are in the unit",note:"For you, your cleaner and the guest when something stops working.",fields:[
+ {id:"systems",name:"Key locations in the unit",note:"For the Host, the Housekeeping Team and the Guest when something stops working.",fields:[
   {k:"wifi",t:"text",l:"Internet speed",h:"e.g. 500 Mbps fiber, confirmed by a speed test",lst:1},
   {k:"router",t:"text",l:"Router location"},
   {k:"thermo",t:"text",l:"Thermostat location"},
   {k:"breaker",t:"text",l:"Breaker panel location"},
   {k:"water",t:"text",l:"Water shut-off location"},
   {k:"safety",t:"text",l:"Fire extinguisher and first aid kit location"},
-  {k:"maint",t:"text",l:"Who to call for repairs",h:"You, landlord, building maintenance",prv:1}
+  {k:"maint",t:"text",l:"Maintenance contact",h:"Host, landlord or building maintenance",prv:1}
  ]},
- {id:"area",name:"Neighborhood for long stays",note:"A 90+ night guest is living here, not visiting. Give walk or drive times.",fields:[
+ {id:"area",name:"Neighborhood guide",note:"A 90+ night guest lives in the area rather than visits. Include walking or driving times.",fields:[
   {k:"grocery",t:"text",l:"Grocery store",lst:1},
   {k:"pharm",t:"text",l:"Pharmacy",lst:1},
   {k:"hosp",t:"text",l:"Hospital or urgent care",lst:1},
   {k:"work_near",t:"text",l:"Main employers or campuses nearby",lst:1,w:1},
   {k:"coffee",t:"text",l:"Coffee, food and parks",lst:1,w:1}
  ]},
- {id:"rules",name:"Rules and paperwork",fields:[
+ {id:"rules",name:"Rules and documentation",fields:[
   {k:"allowed",t:"sel",l:"Stays of 90+ nights allowed by lease, HOA and city",o:["Yes, confirmed in writing","Yes, verbally only","Not checked yet"],prv:1},
   {k:"minstay",t:"num",l:"Minimum stay (nights)",lst:1},
   {k:"pets",t:"text",l:"Pets",h:"e.g. no pets, or dogs under 25 lb with fee",lst:1},
   {k:"smoke",t:"sel",l:"Smoking",o:["No smoking anywhere","Outside only, in marked areas"],lst:1},
   {k:"quiet",t:"text",l:"Quiet hours and building rules",lst:1},
-  {k:"docs",t:"check",l:"Papers on file",items:[["d_lease","Lease or ownership papers"],["d_ins","Insurance that covers the rental and your furniture"],["d_hoa","Building or HOA rules copy"],["d_permit","City registration or permit, if required"],["d_fees","Full list of move-in fees from the building, in writing (N/A if you own)"],["d_monthly","List of monthly extra charges (trash, tech fee, HOA). Add them to your real monthly cost"]],w:1},
+  {k:"docs",t:"check",l:"Documents on file",items:[["d_lease","Lease or proof of ownership"],["d_ins","Insurance covering the rental and the furnishings"],["d_hoa","Copy of the building or HOA rules"],["d_permit","City registration or permit, if required"],["d_fees","Written list of building move-in fees (N/A for owners)"],["d_monthly","List of recurring monthly charges (trash, technology fee, HOA), included in the monthly operating cost"]],w:1},
   {k:"tenant",t:"check",l:"Pre-arrival guest verification",items:[["t_id","Guest's photo ID verified"],["t_card","Cardholder is the guest, or has authorized payment in writing"],["t_proof","Signed agreement and all messages saved"]],w:1}
  ]},
- {id:"photos",name:"Photos",note:"Shoot in landscape (phone held sideways), in daylight, with every light on. Stand in a corner at chest height so each room shows two walls.",fields:[
+ {id:"photos",name:"Photos",note:"Shoot in landscape orientation, in daylight, with all lights on. Shoot from a corner at chest height so each room shows two walls.",fields:[
   {k:"shots",t:"check",l:"Shot list",items:[
-   ["s_living","Living room, from two corners"],["s_kitchen","Kitchen, plus one close-up of the counter"],["s_bed","Each bedroom, bed made"],["s_bath","Each bathroom"],["s_work","Workspace"],["s_laundry","Washer and dryer"],["s_view","View from the main window"],["s_bldg","Building entrance"],["s_amen","Each amenity you listed"],["s_park","Parking spot or garage"]],w:1},
-  {k:"pcheck",t:"check",l:"Before you upload",items:[["p_land","All photos in landscape"],["p_tidy","No personal items, cables or bins in shot"],["p_cover","Cover photo is the brightest room"],["p_pro","Professional photography, plus a video tour where possible"]],w:1}
+   ["s_living","Living room, from two corners"],["s_kitchen","Kitchen, plus one close-up of the counter"],["s_bed","Each bedroom, bed made"],["s_bath","Each bathroom"],["s_work","Workspace"],["s_laundry","Washer and dryer"],["s_view","View from the main window"],["s_bldg","Building entrance"],["s_amen","Each listed amenity"],["s_park","Parking spot or garage"]],w:1},
+  {k:"pcheck",t:"check",l:"Pre-upload check",items:[["p_land","All photos in landscape"],["p_tidy","No personal items, cables or bins in frame"],["p_cover","Cover photo is the brightest room"],["p_pro","Professional photography, plus a video tour where possible"]],w:1}
  ]}
 ];
 
@@ -326,7 +326,7 @@ function fieldHTML(f){
    case "area": return `<div class="${cls}"><label for="${id}">${esc(f.l)}${tags}</label>${hint}<textarea id="${id}" data-k="${f.k}"${dis}>${esc(V(f.k))}</textarea></div>`;
    case "sel": return `<div class="${cls}"><label for="${id}">${esc(f.l)}${tags}</label>${hint}<select id="${id}" data-k="${f.k}"${dis}><option value="">Choose</option>${f.o.map(o=>`<option ${V(f.k)===o?"selected":""}>${esc(o)}</option>`).join("")}</select></div>`;
    case "multi": {const cur=V(f.k)||[];return `<div class="${cls}"><span class="lbl" id="${id}">${esc(f.l)}${tags}</span>${hint}<div class="chips" role="group" aria-labelledby="${id}">${f.o.map(o=>`<button type="button" class="chip" data-multi="${f.k}" data-o="${esc(o)}" aria-pressed="${cur.includes(o)}">${esc(o)}</button>`).join("")}</div></div>`}
-   case "amen": {const a=V(f.k)||{};return `<div class="amen${na?" isna":""}"><span class="an">${esc(f.l)}${filled&&!na?' <span style="color:var(--good)">✓</span>':""}${naB(f.k,f.l)}</span><select${dis} aria-label="${esc(f.l)}: available?" data-amen="${f.k}" data-part="s"><option value="">Available?</option>${AMEN_OPTS.map(o=>`<option ${a.s===o?"selected":""}>${o}</option>`).join("")}</select><input type="text" aria-label="${esc(f.l)}: where exactly, hours, access" placeholder="${a.s==="Not available"?"":"Where exactly, hours, how to get in"}" data-amen="${f.k}" data-part="d" value="${esc(a.d)}" ${a.s==="Not available"||na?"disabled":""} style="padding:9px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);width:100%"></div>`}
+   case "amen": {const a=V(f.k)||{};return `<div class="amen${na?" isna":""}"><span class="an">${esc(f.l)}${filled&&!na?' <span style="color:var(--good)">✓</span>':""}${naB(f.k,f.l)}</span><select${dis} aria-label="${esc(f.l)}: available?" data-amen="${f.k}" data-part="s"><option value="">Available?</option>${AMEN_OPTS.map(o=>`<option ${a.s===o?"selected":""}>${o}</option>`).join("")}</select><input type="text" aria-label="${esc(f.l)}: where exactly, hours, access" placeholder="${a.s==="Not available"?"":"Location, hours and access"}" data-amen="${f.k}" data-part="d" value="${esc(a.d)}" ${a.s==="Not available"||na?"disabled":""} style="padding:9px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);width:100%"></div>`}
    case "check": {const items=filter==="missing"?f.items.filter(([k])=>!V(k)&&!isNA(k)):f.items;
      return `<div class="checks"><span class="lbl" style="font-weight:600">${esc(f.l)}</span>${items.map(([k,l])=>`<div class="ckrow${isNA(k)?" isna":""}"><label class="ck ${V(k)?"on":""}"><input type="checkbox" data-ck="${k}" ${V(k)&&!isNA(k)?"checked":""}${isNA(k)?" disabled":""}><span>${esc(l)}</span></label>${naB(k,l)}</div>`).join("")}</div>`}
   }
@@ -343,7 +343,7 @@ function render(){
       <span class="sec-count ${n===u.length?"done":""}">${n} of ${u.length}</span>
       <span class="bar" aria-hidden="true"><span style="width:${pct}%"></span></span></summary>
       ${sec.note?`<p class="sec-note">${sec.note}</p>`:""}
-      ${body.trim()?`<div class="fields">${body}</div>`:`<p class="sec-note" style="border-top:1px solid var(--line);padding-top:12px;margin:0;padding:12px 18px">Everything in this section is filled in.</p>`}`;
+      ${body.trim()?`<div class="fields">${body}</div>`:`<p class="sec-note" style="border-top:1px solid var(--line);padding-top:12px;margin:0;padding:12px 18px">All items in this section are complete.</p>`}`;
     d.addEventListener("toggle",()=>{state.open[sec.id]=d.open;save()});
     host.appendChild(d);
   });
@@ -456,10 +456,10 @@ $("cancel").addEventListener("click",()=>{$("confirm").hidden=true});
 $("doit").addEventListener("click",()=>{$("confirm").hidden=true;pending&&pending()});
 document.addEventListener("keydown",e=>{if(e.key==="Escape")$("confirm").hidden=true});
 $("reset").addEventListener("click",()=>ask("Start blank?","This clears every answer on this device, including the sample.","Clear everything",()=>{state={v:{},na:{},open:{basics:true},sample:false};save();render()}));
-$("loadSample").addEventListener("click",()=>ask("Load the sample listing?","This replaces your answers with the made-up example apartment.","Load sample",()=>{state={v:JSON.parse(JSON.stringify(SAMPLE)),na:JSON.parse(JSON.stringify(SAMPLE_NA)),open:{basics:true},sample:true};save();render()}));
+$("loadSample").addEventListener("click",()=>ask("Load the sample property?","This replaces your answers with the fictitious sample property.","Load sample",()=>{state={v:JSON.parse(JSON.stringify(SAMPLE)),na:JSON.parse(JSON.stringify(SAMPLE_NA)),open:{basics:true},sample:true};save();render()}));
 host.addEventListener("change",touch,true);
 function toast(m){const t=$("toast");t.textContent=m;t.hidden=false;clearTimeout(toast.h);toast.h=setTimeout(()=>t.hidden=true,1800)}
-$("copy").addEventListener("click",async()=>{const txt=listingText();try{await navigator.clipboard.writeText(txt);toast("Listing text copied")}catch(e){const ta=document.createElement("textarea");ta.value=txt;document.body.appendChild(ta);ta.select();try{document.execCommand("copy");toast("Listing text copied")}catch(_){toast("Copy not allowed here")}ta.remove()}});
+$("copy").addEventListener("click",async()=>{const txt=listingText();try{await navigator.clipboard.writeText(txt);toast("Listing text copied")}catch(e){const ta=document.createElement("textarea");ta.value=txt;document.body.appendChild(ta);ta.select();try{document.execCommand("copy");toast("Listing text copied")}catch(_){toast("Copying is not available here")}ta.remove()}});
 render();
 
 $("toListing").addEventListener("click",()=>{
