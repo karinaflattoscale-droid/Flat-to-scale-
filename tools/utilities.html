@@ -122,9 +122,9 @@ tfoot td{font-weight:700;font-family:var(--display)}
 
 <main><div class="wrap">
   <section class="panel" aria-labelledby="unit-h">
-    <h2 id="unit-h" style="font-size:1.05rem;margin-bottom:12px">Your unit</h2>
+    <h2 id="unit-h" style="font-size:1.05rem;margin-bottom:12px">Property details</h2>
     <div class="setup">
-      <div class="field" style="grid-column:span 2;min-width:0"><label for="unit">Unit name</label><input id="unit" placeholder="e.g. Maple St, apt 4B"></div>
+      <div class="field" style="grid-column:span 2;min-width:0"><label for="unit">Property name</label><input id="unit" placeholder="e.g. Maple St, apt 4B"></div>
       <div class="field"><label for="movein">Guest move-in date</label><input id="movein" type="date"></div>
     </div>
     <p id="countdown" style="margin:10px 0 0;font-size:.92rem;color:var(--muted)"></p>
@@ -135,10 +135,10 @@ tfoot td{font-weight:700;font-family:var(--display)}
     <div class="tools">
       <div class="seg" role="group" aria-label="Show">
         <button type="button" data-filter="all" aria-pressed="true">All steps</button>
-        <button type="button" data-filter="missing" aria-pressed="false">Still to do</button>
+        <button type="button" data-filter="missing" aria-pressed="false">Outstanding</button>
       </div>
       <button type="button" class="btn" id="expand">Open all sections</button>
-      <button type="button" class="btn" id="reset">Start over</button>
+      <button type="button" class="btn" id="reset">Reset</button>
     </div>
   </section>
 
@@ -146,23 +146,23 @@ tfoot td{font-weight:700;font-family:var(--display)}
 
   <section class="panel out" aria-labelledby="dir-h">
     <h2 id="dir-h">Provider contacts and monthly cost</h2>
-    <p style="margin:6px 0 0;color:var(--muted);font-size:.92rem">Built from the Provider contacts section. For you and your team only; it never goes to the guest.</p>
+    <p style="margin:6px 0 0;color:var(--muted);font-size:.92rem">Compiled from the Provider Contacts section. For internal use only; never shared with the guest.</p>
     <div style="overflow-x:auto"><table><thead><tr><th>Utility</th><th>Provider</th><th class="hide-sm">Phone</th><th>Website</th><th class="r">Per month</th></tr></thead><tbody id="dir"></tbody><tfoot><tr><td colspan="2">Monthly utilities total</td><td class="hide-sm"></td><td></td><td class="r" id="dirtot">$0</td></tr></tfoot></table></div>
   </section>
 
   <section class="panel out" aria-labelledby="g-h">
     <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
       <h2 id="g-h">Guest Wi-Fi card</h2>
-      <button type="button" class="btn solid" id="copy">Copy for the guest guide</button>
+      <button type="button" class="btn solid" id="copy">Copy for the Welcome Book</button>
     </div>
-    <p style="margin:6px 0 0;color:var(--muted);font-size:.92rem">The only part of this checklist the guest sees. Paste it into your welcome message or guest guide.</p>
+    <p style="margin:6px 0 0;color:var(--muted);font-size:.92rem">The only part of this checklist shared with the guest. Paste it into the Welcome Book or Welcome Letter.</p>
     <div class="wificard" id="wificard"></div>
   </section>
 
   <div class="foot">
-    <div><strong>Where this fits:</strong> where the router, breaker panel and water shut-off are is recorded in the <em>Property onboarding and listing checklist</em>. TVs and furniture are in the <em>Furnishing and inventory checklist</em>.</div>
-    <div><strong>N/A (not applicable):</strong> tap it on any step or provider your unit does not have, for example gas in an all-electric building. It counts as done; tap again to bring it back.</div>
-    <div>Your answers are saved in this browser only.</div>
+    <div><strong>Related tools:</strong> the locations of the router, electrical panel and water shut-off are recorded in the <em>Property Onboarding and Listing Checklist</em>. TVs and furniture are in the <em>Furnishing and Inventory Checklist</em>.</div>
+    <div><strong>N/A (not applicable):</strong> select it for any step or provider that does not apply, for example gas in an all-electric building. It counts as complete; select it again to restore it.</div>
+    <div>Entries are saved on this device only.</div>
     <div>&copy; 2026 Flat to Scale. For members' own use. Do not copy, share or resell.</div>
     <div class="disc"><strong>Disclaimer.</strong> The information provided by Flat to Scale is for general educational purposes and is based on our experience in the furnished housing industry. It is not legal, tax, accounting, financial, or investment advice, and it does not create a professional-client relationship. Every property, market, and business is different. Examples and results discussed are not guarantees of future performance; actual outcomes depend on many factors, including location, costs, regulations, demand, and how a business is operated. Before making a decision, verify the information for your situation and consult qualified professionals where appropriate. Laws and market conditions can change.</div>
   </div>
@@ -170,11 +170,11 @@ tfoot td{font-weight:700;font-family:var(--display)}
 
 <div class="dialog" id="confirm" hidden role="dialog" aria-modal="true" aria-labelledby="confirm-h">
   <div class="panel">
-    <h2 id="confirm-h" style="font-size:1.05rem">Start over?</h2>
+    <h2 id="confirm-h" style="font-size:1.05rem">Reset this checklist?</h2>
     <p style="margin:0;color:var(--muted)">This clears every completed step, N/A choice and provider detail on this device.</p>
     <div style="display:flex;gap:8px;justify-content:flex-end">
       <button type="button" class="btn" id="cancel">Cancel</button>
-      <button type="button" class="btn solid" id="doreset">Clear everything</button>
+      <button type="button" class="btn solid" id="doreset">Reset</button>
     </div>
   </div>
 </div>
@@ -184,52 +184,52 @@ tfoot td{font-weight:700;font-family:var(--display)}
 /* step: [key, text, hint, extra]  extra = {k, ph, prv} adds a small input under the step */
 const SECTIONS=[
  {id:"start",name:"Preparation",note:"Begin 3 to 4 weeks before move-in; internet installation slots fill first.",steps:[
-  ["lease","Check the lease: who pays each utility, you or the owner","Water, sewer and trash are often paid by the owner or building"],
-  ["holder","Decide whose name goes on the accounts","Your business name keeps bills out of your personal credit"],
-  ["docs","Have ID, the lease and business details ready","Providers ask for them when you open an account"],
-  ["deposit","Ask each provider about deposits and start fees","Note them: they are part of your setup cost"]
+  ["lease","Utility responsibilities confirmed in the lease (operator or owner)","Water, sewer and trash are often paid by the owner or building"],
+  ["holder","Account holder decided for each utility","Accounts in the business name stay separate from personal credit"],
+  ["docs","ID, lease and business documents prepared","Required by providers to open an account"],
+  ["deposit","Deposits and connection fees confirmed with each provider","Record them as part of the setup cost"]
  ]},
  {id:"power",name:"Electricity and gas",steps:[
   ["e_open","Electricity account opened, starting on or before move-in",""],
-  ["e_auto","Electricity autopay on",""],
-  ["g_open","Gas account opened (if the unit has gas)","Leave as N/A in an all-electric unit"],
-  ["g_test","Stove, heating and hot water tested on gas",""],
-  ["meter","Photo of each meter on day 1, saved with the date","Settles any billing question later"]
+  ["e_auto","Electricity autopay enabled",""],
+  ["g_open","Gas account opened (if the unit has gas)","Mark N/A in an all-electric property"],
+  ["g_test","Gas cooktop, heating and hot water tested",""],
+  ["meter","Dated photo of each meter taken on move-in day","Resolves any later billing dispute"]
  ]},
  {id:"water",name:"Water, sewer and trash",steps:[
-  ["w_who","Confirmed who pays water, sewer and trash","If the building pays, mark the provider below as N/A"],
-  ["w_call","Contact for leaks and missed collections recorded","Add the number under Provider contacts"],
-  ["w_leak","Leak inspection before the first guest","No toilet keeps running, nothing drips under the sinks, and the water meter does not move when every tap is off"],
-  ["w_bill","Water bill reviewed monthly","If it suddenly goes up, ask a plumber or the building for a leak check. Hidden leaks can make a bill many times higher"]
+  ["w_who","Responsibility for water, sewer and trash confirmed","If the building pays, mark the provider below as N/A"],
+  ["w_call","Contact for leaks and missed collections recorded","Add the number under Provider Contacts"],
+  ["w_leak","Leak inspection before the first guest","No running toilets, no drips under sinks, and the water meter stays still with every tap off"],
+  ["w_bill","Water bill reviewed monthly","If usage rises unexpectedly, request a leak inspection from a plumber or the building. Hidden leaks can multiply the bill"]
  ]},
- {id:"net",name:"Internet and Wi-Fi",note:"Long-stay guests often work from home. Reliable internet is one of the first things they ask about.",steps:[
-  ["n_check","Checked which providers serve the address","Enter the address on the FCC National Broadband Map to see every internet provider and speed available there",null,"https://broadbandmap.fcc.gov/"],
-  ["n_speed","Chose a plan fast enough for video calls","Minimum: 100 Mbps download",{k:"n_plan",ph:"Plan speed, e.g. 300 Mbps"}],
-  ["n_book","Install booked at least 2 weeks before move-in","",{k:"n_date",ph:"Install date",type:"date"}],
-  ["n_router","Router in a central, open spot (not in a closet)",""],
+ {id:"net",name:"Internet and Wi-Fi",note:"Mid-term guests often work remotely. Reliable internet is one of their first requirements.",steps:[
+  ["n_check","Internet providers serving the address identified","Enter the address on the FCC National Broadband Map to see every internet provider and speed available there",null,"https://broadbandmap.fcc.gov/"],
+  ["n_speed","Plan selected with sufficient speed for video calls","Minimum: 100 Mbps download",{k:"n_plan",ph:"Plan speed, e.g. 300 Mbps"}],
+  ["n_book","Installation booked at least 2 weeks before move-in","",{k:"n_date",ph:"Installation date",type:"date"}],
+  ["n_router","Router placed in a central, open location (not in a closet)",""],
   ["n_name","Wi-Fi network name and password set","Populates the guest Wi-Fi card below",{k:"wifi_name",ph:"Wi-Fi network name"},{k:"wifi_pass",ph:"Password"}],
-  ["n_test","Speed test done on day 1","Test on the guest's phone, in the bedroom and workspace",{k:"n_result",ph:"Result, e.g. 280 Mbps"}],
-  ["n_backup","Backup plan if the internet goes down","e.g. a phone hotspot, and the provider's outage number in the guest guide"]
+  ["n_test","Speed test completed on move-in day","Test from a phone in the bedroom and the workspace",{k:"n_result",ph:"Result, e.g. 280 Mbps"}],
+  ["n_backup","Backup plan for internet outages","e.g. a phone hotspot, and the provider's outage number in the Welcome Book"]
  ]},
  {id:"tv",name:"TV and streaming",steps:[
   ["tv_set","Smart TV connected to Wi-Fi and working",""],
-  ["tv_own","Guests sign in to streaming with their own accounts","Simplest and safest: no shared passwords"],
-  ["tv_out","Sign out of all guest accounts at checkout","Add it to the checkout cleaning steps"]
+  ["tv_own","Guests sign in to streaming with their own accounts","Avoids sharing account passwords"],
+  ["tv_out","Guest streaming accounts signed out at check-out","Include it in the Turnover Cleaning"]
  ]},
  {id:"smart",name:"Smart devices",note:"Check local rules and disclose every device in the listing.",steps:[
-  ["s_lock","Smart lock connected and tested","Set a new guest code for every stay"],
+  ["s_lock","Smart lock connected and tested","New access code set for every stay"],
   ["s_therm","Smart thermostat connected and tested",""],
   ["s_noise","Noise monitor connected (records sound levels only)",""],
-  ["s_cam","Cameras outside only, and listed in the listing","Never inside the unit"]
+  ["s_cam","Cameras on the exterior only, and disclosed in the listing","Never inside the property"]
  ]},
- {id:"day1",name:"Day 1 check (before the guest arrives)",steps:[
+ {id:"day1",name:"Pre-arrival check",steps:[
   ["d_power","Lights and all outlets work",""],
   ["d_hot","Hot water runs in every bathroom and the kitchen",""],
   ["d_hvac","Heating and cooling work",""],
   ["d_wifi","Wi-Fi coverage confirmed in every room",""],
-  ["d_card","Guest Wi-Fi card copied into the guest guide",""]
+  ["d_card","Guest Wi-Fi card copied into the Welcome Book",""]
  ]},
- {id:"prov",name:"Provider contacts",prov:true,note:"One card per utility. Add the provider's name and a phone number or website to complete it. The website shows as a clickable link in the contacts table below. Logins and passwords belong in your password manager, not here."}
+ {id:"prov",name:"Provider contacts",prov:true,note:"One card per utility. Enter the provider's name and a phone number or website to complete it; websites appear as links in the contacts table. Store logins and passwords in a password manager, not here."}
 ];
 const PROVIDERS=[["p_elec","Electricity"],["p_gas","Gas"],["p_water","Water and sewer"],["p_trash","Trash and recycling"],["p_net","Internet"],["p_other","Other (e.g. alarm or pest control)"]];
 const PFIELDS=[["name","Provider"],["phone","Phone"],["web","Website"],["cost","Monthly cost ($)"],["acct","Account number",1]];
@@ -276,7 +276,7 @@ function render(){
       <span class="sec-count ${n===keys.length?"done":""}">${n} of ${keys.length}</span>
       <span class="bar" aria-hidden="true"><span style="width:${Math.round(100*n/keys.length)}%"></span></span></summary>
       ${sec.note?`<p class="sec-note">${sec.note}</p>`:""}
-      ${body.trim()?(sec.prov?`<div class="provs">${body}</div>`:`<div class="items">${body}</div>`):`<div class="empty">Everything in this section is done.</div>`}`;
+      ${body.trim()?(sec.prov?`<div class="provs">${body}</div>`:`<div class="items">${body}</div>`):`<div class="empty">All items in this section are complete.</div>`}`;
     d.addEventListener("toggle",()=>{state.open[sec.id]=d.open;save()});
     host.appendChild(d);
   });
@@ -291,18 +291,18 @@ function renderOut(){
     if(isNA(k)) return `<tr style="color:var(--muted)"><td>${esc(l)}</td><td colspan="4">Not applicable</td></tr>`;
     const c=parseFloat(p.cost)||0; total+=c;
     const contact=esc(p.phone); const w=(p.web||"").trim(); const href=w?(/^https?:\/\//i.test(w)?w:"https://"+w):""; const link=href&&/^https?:\/\/[^\s<>"]+$/i.test(href)?`<a href="${esc(href)}" target="_blank" rel="noopener">Open site</a>`:esc(w);
-    return `<tr><td>${esc(l)}</td><td>${esc(p.name)||'<span style="color:var(--muted)">To add</span>'}</td><td class="hide-sm">${contact}</td><td>${link}</td><td class="r">${c?"$"+c.toLocaleString("en-US",{maximumFractionDigits:2}):""}</td></tr>`}).join("");
+    return `<tr><td>${esc(l)}</td><td>${esc(p.name)||'<span style="color:var(--muted)">Pending</span>'}</td><td class="hide-sm">${contact}</td><td>${link}</td><td class="r">${c?"$"+c.toLocaleString("en-US",{maximumFractionDigits:2}):""}</td></tr>`}).join("");
   $("dirtot").textContent="$"+total.toLocaleString("en-US",{maximumFractionDigits:2});
   $("wificard").textContent=wifiText();
   const cd=$("countdown");
   if(state.movein){const days=Math.ceil((new Date(state.movein+"T12:00")-new Date())/864e5);
-    cd.textContent=days>0?`${days} day${days===1?"":"s"} until move-in.${days<14&&!state.v.n_book&&!isNA("n_book")?" Book the internet install now.":""}`:days===0?"Move-in is today.":"Move-in date has passed.";}
+    cd.textContent=days>0?`${days} day${days===1?"":"s"} until move-in.${days<14&&!state.v.n_book&&!isNA("n_book")?" Book the internet installation now.":""}`:days===0?"Move-in is today.":"Move-in date has passed.";}
   else cd.textContent="Enter the move-in date to see the days remaining.";
 }
 function wifiText(){
   const v=state.v, out=P("p_net");
-  return [`WiFi network: ${v.wifi_name||"(add the WiFi name above)"}`,`Password: ${v.wifi_pass||"(add the password above)"}`,
-    `If the internet stops working: switch the router off at the plug, wait 30 seconds and switch it back on. Still down after 10 minutes? Message us${out.name?` and we will contact ${out.name}`:""}.`].join("\n");
+  return [`Wi-Fi network: ${v.wifi_name||"(enter the Wi-Fi network name above)"}`,`Password: ${v.wifi_pass||"(enter the password above)"}`,
+    `If the internet stops working, unplug the router for 30 seconds, then plug it back in. If it is still down after 10 minutes, contact us${out.name?` and we will contact ${out.name}`:""}.`].join("\n");
 }
 
 function syncInputs(){$("unit").value=state.unit;$("movein").value=state.movein}
