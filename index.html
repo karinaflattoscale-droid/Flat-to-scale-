@@ -441,7 +441,7 @@ function account(){
 function stepBar(id){
   if(!STEPS.includes(id)) return "";
   return `<div class="row" style="padding:12px 16px;border-bottom:1px solid var(--line);flex-wrap:wrap;gap:10px"><span class="small">Step ${STEPS.indexOf(id)+1} of ${STEPS.length} on your path</span>
-    <button class="btn ${stepsDone[id]?"ghost":""}" id="stepDone" type="button">${stepsDone[id]?"&#10003; Done (tap to undo)":"I've finished this step"}</button></div>`;
+    <button class="btn ${stepsDone[id]?"ghost":""}" id="stepDone" type="button">${stepsDone[id]?"&#10003; Done (select to undo)":"I've finished this step"}</button></div>`;
 }
 function bindStepBar(id){const b=$("#stepDone"); if(b) b.onclick=()=>{markStep(id,!stepsDone[id]); renderChecklist(id);};}
 function renderChecklistInner(id){
