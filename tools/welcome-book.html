@@ -170,7 +170,7 @@ details.is-na .sec-title h3{text-decoration:line-through;color:var(--muted)}
     <p class="muted" style="margin:6px 0 12px">Complete the 13 sections in order. Tap <strong>Next section</strong> at the end of each one. Empty fields are not printed. Your answers are saved as you type.</p>
     <div class="row">
       <button type="button" class="btn solid" id="toBook">See my Welcome Book</button>
-      <button type="button" class="btn" id="reset">Start over</button>
+      <button type="button" class="btn" id="reset">Reset</button>
     </div>
     <div class="summary">
       <div class="bar" aria-hidden="true"><span id="totbar" style="width:0"></span></div>
@@ -191,8 +191,8 @@ details.is-na .sec-title h3{text-decoration:line-through;color:var(--muted)}
   </section>
 
   <div class="foot">
-    <div><strong>N/A (not applicable):</strong> tap it on any section that does not apply to your property. The section is excluded from the Welcome Book; tap again to include it.</div>
-    <div>Your answers are saved in this browser only. Review the Welcome Book before each new stay and update anything that has changed.</div>
+    <div><strong>N/A (not applicable):</strong> select it for any section that does not apply to the property. The section is excluded from the Welcome Book; select it again to include it.</div>
+    <div>Entries are saved on this device only. Review the Welcome Book before each new stay and update anything that has changed.</div>
     <div>&copy; 2026 Flat to Scale. For members' own use. Do not copy, share or resell.</div>
     <div class="disc"><strong>Disclaimer.</strong> The information provided by Flat to Scale is for general educational purposes and is based on our experience in the furnished housing industry. It is not legal, tax, accounting, financial, or investment advice, and it does not create a professional-client relationship. Every property, market, and business is different. Examples and results discussed are not guarantees of future performance; actual outcomes depend on many factors, including location, costs, regulations, demand, and how a business is operated. Before making a decision, verify the information for your situation and consult qualified professionals where appropriate. Laws and market conditions can change.</div>
   </div>
@@ -200,11 +200,11 @@ details.is-na .sec-title h3{text-decoration:line-through;color:var(--muted)}
 
 <div class="dialog" id="confirm" hidden role="dialog" aria-modal="true" aria-labelledby="confirm-h">
   <div class="panel">
-    <h2 id="confirm-h" style="font-size:1.05rem">Start over?</h2>
-    <p style="margin:0;color:var(--muted)">This clears every answer in the Welcome Book Builder on this device. Your apartment details are not affected.</p>
+    <h2 id="confirm-h" style="font-size:1.05rem">Reset this checklist?</h2>
+    <p style="margin:0;color:var(--muted)">This clears every answer in the Welcome Book Builder on this device. Other tools are not affected.</p>
     <div style="display:flex;gap:8px;justify-content:flex-end">
       <button type="button" class="btn" id="cancel">Cancel</button>
-      <button type="button" class="btn solid" id="doreset">Clear everything</button>
+      <button type="button" class="btn solid" id="doreset">Reset</button>
     </div>
   </div>
 </div>
@@ -279,7 +279,7 @@ const SECTIONS=[
  ]},
  {id:"house",name:"Housekeeping and Maintenance",note:"Set expectations clearly for a stay of 90 nights or more.",fields:[
   ["clean_freq","Mid-Stay Cleaning","s","",["Bi-weekly (every two weeks) Mid-Stay Cleaning is included","Monthly Mid-Stay Cleaning is included","Mid-Stay Cleaning is available on request, at an additional cost","Mid-Stay Cleaning is not included"]],
-  ["clean_note","Cleaning schedule and access","t","e.g. Scheduled with you in advance; the cleaner enters only at the agreed time"],
+  ["clean_note","Cleaning schedule and access","t","e.g. Scheduled with you in advance; the Housekeeping Team enters only at the agreed time"],
   ["linen","Linen and towels","t","e.g. Two full sets provided; fresh linen at each Mid-Stay Cleaning"],
   ["maint_how","How to submit a maintenance request","a","e.g. Text a photo and short description to the number below",null,1],
   ["maint_time","Response time","t","e.g. Within 24 hours; urgent issues the same day"]
