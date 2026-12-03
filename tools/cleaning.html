@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Flat 2 Scale: Cleaning Guide</title>
+<title>Flat to Scale: Cleaning Guide</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&family=Source+Sans+3:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -149,7 +149,7 @@ details[open] .chev{transform:rotate(90deg)}
     <div class="rules" aria-labelledby="rules-h">
       <h3 id="rules-h">Cleaning Team Guidelines</h3>
       <ul>
-        <li><strong>Entry protocol.</strong> Knock and ring several times and allow sufficient time before entering, to confirm the property is vacant or the guest is aware of your arrival.</li>
+        <li><strong>Entry protocol.</strong> Knock 2 to 3 times and announce yourself loudly ("Housekeeping!") before entering. Allow sufficient time for a response, to confirm the property is vacant or the guest is aware of your arrival.</li>
         <li><strong>Guest documents and belongings.</strong> Never discard papers, receipts or documents. Leave them neatly in place. Discard only the contents of waste bins.</li>
         <li><strong>Maintenance reporting.</strong> Report any damage, malfunction or missing item to the owner the same day, with photos.</li>
         <li><strong>Quality standard.</strong> On completion, the property is clean, odor-free and fully ready for occupancy.</li>
@@ -207,6 +207,7 @@ const SECTIONS=[
  {id:"start",name:"Preparation",steps:[
   ["p_works","S","All repairs, painting and installation work completed","Set-up Cleaning follows all trades, so no dust or debris remains"],
   ["p_guest","M","Cleaning date and access time confirmed with the guest","Request that counters and floors are cleared to allow full access"],
+  ["p_knock","M","Arrival announced before entry","Knock 2 to 3 times and announce loudly (\"Housekeeping!\"). Wait for a response before entering, even when the visit was confirmed in advance"],
   ["p_sched","T","Cleaning scheduled between check-out and the next check-in","Confirm the check-out time and the next arrival before booking the Cleaning Team"],
   ["p_time","SMT","Time allocated for the full scope of work","Typical duration: 1 to 3 hours for a studio or one-bedroom, 4 to 6 hours for larger properties, including laundry. Set-up Cleaning requires additional time",{k:"x_time",ph:"Actual duration, e.g. 4 hours"}],
   ["p_where","SMT","Storage location of cleaning supplies recorded","Ensures any member of the Cleaning Team can locate them",{k:"x_where",ph:"e.g. Hall closet, top shelf"}],
@@ -398,6 +399,41 @@ if(window.parent!==window){
 }
 </script>
 
+<!-- F2S standalone v1: shown only when a tool is opened by its own link (not inside the app) -->
+<style>
+.f2s-next{margin-top:22px;display:grid;gap:12px}
+.f2s-next p{margin:0}
+.f2s-saved{font-weight:600}
+.f2s-row{display:flex;flex-wrap:wrap;gap:8px}
+.f2s-row a{text-decoration:none;display:inline-block;color:inherit}
+.f2s-row a.solid{color:#fff}
+a.kit{text-decoration:none}
+@media print{.f2s-next{display:none!important}}
+</style>
+<script>
+(function(){
+  if(window.parent!==window) return;
+  var ORDER=[["onboarding","Property Onboarding and Listing Checklist"],["furnishing","Furnishing and Inventory Checklist"],["utilities","Utilities and Wi-Fi Setup Checklist"],["consumables","Final Touches and Consumables Checklist"],["cleaning","Cleaning Guide"],["platforms","Booking.com and Vrbo Setup Guide"],["welcome-book","Welcome Book Builder"],["welcome-letter","Welcome Letter"],["movein","Move-in Inspection Report"]];
+  var FEEDBACK="karinaflattoscale@gmail.com";
+  var me=(location.pathname.split("/").pop()||"").replace(".html","");
+  var name=""; try{name=localStorage.getItem("f2s-member")||"";}catch(e){}
+  var h=document.querySelector("header.top h1"); var title=h?h.textContent.trim():document.title;
+  var kit=document.querySelector(".kit");
+  if(kit){var a=document.createElement("a"); a.href="./"; a.className="kit"; a.textContent="\u2039 All tools"; kit.replaceWith(a);}
+  var foot=document.querySelector(".foot"); if(!foot) return;
+  var i=-1; for(var k=0;k<ORDER.length;k++){if(ORDER[k][0]===me) i=k;}
+  var next=(i>=0&&i<ORDER.length-1)?ORDER[i+1]:null;
+  var body="Hi, this is "+(name||"(your name)")+".\n\nTool: "+title+"\n\nWhat was unclear or hard:\n\n\nWhat would make it easier:\n\n";
+  var mail="mailto:"+FEEDBACK+"?subject="+encodeURIComponent("Toolkit feedback: "+title)+"&body="+encodeURIComponent(body);
+  var s=document.createElement("section"); s.className="panel f2s-next"; s.setAttribute("aria-label","What next");
+  s.innerHTML='<p class="f2s-saved">\u2713 Your progress is saved on this device and remains available when you return. No data is sent to any server.</p>'
+    +'<div class="f2s-row">'
+    +(next?'<a class="btn solid" href="'+next[0]+'.html">Next: '+next[1]+' \u203a</a>':'<a class="btn solid" href="./">Back to all tools</a>')
+    +(next?'<a class="btn" href="./">All tools</a>':'')
+    +'<a class="btn" href="'+mail+'">Send feedback</a></div>';
+  foot.parentNode.insertBefore(s,foot);
+})();
+</script>
 <!-- F2S watermark: light diagonal text with the member's email, on screen and in print -->
 <style>
 .f2s-wm{position:fixed;inset:0;pointer-events:none;z-index:2147483000;background-repeat:repeat;background-size:360px 220px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
@@ -405,8 +441,8 @@ if(window.parent!==window){
 </style>
 <script>
 (function(){
-  var m=""; try{m=localStorage.getItem("f2s-member")||"";}catch(e){}
-  var t="Flat 2 Scale"+(m?" · "+m:"")+" · Members only";
+  var m=""; try{var q=new URLSearchParams(location.search).get("for"); if(q){q=q.trim().slice(0,60); if(q) localStorage.setItem("f2s-member",q);} m=localStorage.getItem("f2s-member")||"";}catch(e){}
+  var t="Flat to Scale"+(m?" · "+m:"")+" · Members only";
   t=t.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
   var svg='<svg xmlns="http://www.w3.org/2000/svg" width="360" height="220"><text x="180" y="110" text-anchor="middle" transform="rotate(-28 180 110)" font-family="Segoe UI,Arial,sans-serif" font-size="15" font-weight="600" fill="#17283F" fill-opacity="0.07">'+t+'</text></svg>';
   var d=document.createElement("div"); d.className="f2s-wm"; d.setAttribute("aria-hidden","true");
