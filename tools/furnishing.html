@@ -106,21 +106,21 @@ tr.is-na .iname{text-decoration:line-through}
 <header class="top"><div class="wrap">
   
   <h1>Furnishing and Inventory Checklist</h1>
-  <p>Room-by-room furnishing and inventory standard for a mid-term rental (90+ nights), completed before the first guest's arrival. Enter the property details, then record current inventory; quantities adjust to the property. For any item that does not apply, select <strong style="color:#fff">N/A</strong> and it is skipped.</p>
+  <p>Room-by-room furnishing and inventory standard for a mid-term rental (90+ nights), completed before the first guest's arrival. Enter the property details, then record current inventory; quantities adjust to the property. For any item that does not apply, select <strong style="color:#fff">N/A</strong> and it is excluded.</p>
   <span class="draft">Draft v0.5 for Zebo's review</span>
   
 </div></header>
 
 <main><div class="wrap">
   <section class="panel" aria-labelledby="setup-h">
-    <h2 id="setup-h" style="font-size:1.05rem;margin-bottom:12px">Your unit</h2>
+    <h2 id="setup-h" style="font-size:1.05rem;margin-bottom:12px">Property details</h2>
     <div class="setup">
-      <div class="field" style="grid-column:span 2;min-width:0"><label for="unit">Unit name</label><input id="unit" placeholder="e.g. Maple St, apt 4B"></div>
+      <div class="field" style="grid-column:span 2;min-width:0"><label for="unit">Property name</label><input id="unit" placeholder="e.g. Maple St, apt 4B"></div>
       <div class="field"><label for="bedrooms">Bedrooms</label>
         <select id="bedrooms"><option value="0">Studio</option><option value="1" selected>1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option></select></div>
       <div class="field"><label for="beds">Beds</label><input id="beds" type="number" min="1" max="12" value="1"></div>
       <div class="field"><label for="baths">Bathrooms</label><input id="baths" type="number" min="1" max="6" value="1"></div>
-      <div class="field"><label for="guests">Max guests</label><input id="guests" type="number" min="1" max="16" value="2"></div>
+      <div class="field"><label for="guests">Maximum occupancy</label><input id="guests" type="number" min="1" max="16" value="2"></div>
     </div>
     <div class="summary">
       <div class="bar" aria-hidden="true"><span id="totbar" style="width:0"></span></div>
@@ -132,17 +132,17 @@ tr.is-na .iname{text-decoration:line-through}
         <button type="button" data-filter="missing" aria-pressed="false">Outstanding</button>
       </div>
       <button type="button" class="btn" id="expand">Open all rooms</button>
-      <button type="button" class="btn" id="reset">Start over</button>
+      <button type="button" class="btn" id="reset">Reset</button>
     </div>
   </section>
 
   <div class="sections" id="sections"></div>
 
   <div class="foot">
-    <div><strong>How quantities work:</strong> "per guest" uses max guests, "per bed" uses beds, "per bedroom" uses bedrooms (a studio counts as one sleeping area), "per bathroom" uses bathrooms. A note such as <span class="tag" style="margin:0">if carpet</span> means the item depends on the unit.</div>
-    <div><strong>N/A (not applicable):</strong> tap it on any item your unit does not need, for example a dish rack when there is a dishwasher. It is left out of the count; tap again to bring it back.</div>
-    <div>Toiletries, paper goods, cleaning supplies, starter food and other consumables are in the <em>Final touches and consumables</em> checklist. Internet, utilities and smart devices are in <em>Utilities and WiFi setup</em>.</div>
-    <div>Your counts are saved in this browser only.</div>
+    <div><strong>How quantities work:</strong> "per guest" uses maximum occupancy, "per bed" uses beds, "per bedroom" uses bedrooms (a studio counts as one sleeping area), "per bathroom" uses bathrooms. A note such as <span class="tag" style="margin:0">if carpet</span> means the item depends on the property.</div>
+    <div><strong>N/A (not applicable):</strong> select it for any item the property does not require, for example a dish rack when there is a dishwasher. It is excluded from the count; select it again to restore it.</div>
+    <div>Toiletries, paper goods, cleaning supplies, starter food and other consumables are in the <em>Final Touches and Consumables</em> checklist. Internet, utilities and smart devices are in <em>Utilities and Wi-Fi Setup Checklist</em>.</div>
+    <div>Entries are saved on this device only.</div>
     <div>&copy; 2026 Flat to Scale. For members' own use. Do not copy, share or resell.</div>
     <div class="disc"><strong>Disclaimer.</strong> The information provided by Flat to Scale is for general educational purposes and is based on our experience in the furnished housing industry. It is not legal, tax, accounting, financial, or investment advice, and it does not create a professional-client relationship. Every property, market, and business is different. Examples and results discussed are not guarantees of future performance; actual outcomes depend on many factors, including location, costs, regulations, demand, and how a business is operated. Before making a decision, verify the information for your situation and consult qualified professionals where appropriate. Laws and market conditions can change.</div>
   </div>
@@ -150,11 +150,11 @@ tr.is-na .iname{text-decoration:line-through}
 
 <div class="dialog" id="confirm" hidden role="dialog" aria-modal="true" aria-labelledby="confirm-h">
   <div class="panel">
-    <h2 id="confirm-h" style="font-size:1.05rem">Start over?</h2>
-    <p style="margin:0;color:var(--muted)">This clears every count, N/A choice and the unit details on this device.</p>
+    <h2 id="confirm-h" style="font-size:1.05rem">Reset this checklist?</h2>
+    <p style="margin:0;color:var(--muted)">This clears every count, N/A choice and the property details on this device.</p>
     <div style="display:flex;gap:8px;justify-content:flex-end">
       <button type="button" class="btn" id="cancel">Cancel</button>
-      <button type="button" class="btn solid" id="doreset">Clear everything</button>
+      <button type="button" class="btn solid" id="doreset">Reset</button>
     </div>
   </div>
 </div>
@@ -203,21 +203,21 @@ const SECTIONS = [
   ["pprot","Pillow protectors","4 per bed",per("beds",4),"",true],
   ["throw","Extra blanket","1 per bed",per("beds"),"",true]
  ]},
- {id:"kappl", name:"Kitchen: appliances", note:"Fridge, oven, cooktop and dishwasher often come with the unit; check they work.", items:[
+ {id:"kappl", name:"Kitchen: appliances", note:"Refrigerator, oven, cooktop and dishwasher are often included with the property; confirm they work.", items:[
   ["coffee_m","Coffee maker","1 per unit",fixed(1)],
   ["toaster","Toaster","1 per unit",fixed(1)],
-  ["dish","Dishwasher (check it works if built in)","1 per unit",fixed(1)],
+  ["dish","Dishwasher (confirm it works if built in)","1 per unit",fixed(1)],
   ["micro","Microwave","1 per unit",fixed(1),"if not built in",true],
   ["kettle","Kettle","1 per unit",fixed(1),"",true]
  ]},
  {id:"table", name:"Kitchen: tableware", note:"4 of each for up to 2 guests, then 2 per guest.", items:[
   ["tall","Tall glasses","2 per guest, min 4",per("guests",2,4)],
-  ["rock","Rock glasses","2 per guest, min 4",per("guests",2,4)],
+  ["rock","Rocks glasses","2 per guest, min 4",per("guests",2,4)],
   ["wglass","Wine glasses","2 per guest, min 4",per("guests",2,4)],
   ["mugs","Coffee cups","2 per guest, min 4",per("guests",2,4)],
   ["plates","Dinner plates","2 per guest, min 4",per("guests",2,4)],
   ["bowls","Bowls","2 per guest, min 4",per("guests",2,4)],
-  ["silver","Silverware sets","2 per guest, min 4",per("guests",2,4)],
+  ["silver","Flatware sets","2 per guest, min 4",per("guests",2,4)],
   ["mats","Place mats","1 per guest, min 4",per("guests",1,4)],
   ["napkin","Napkins","1 per guest, min 4",per("guests",1,4)],
   ["saltp","Salt and pepper shakers","1 set per unit",fixed(1)],
@@ -228,7 +228,7 @@ const SECTIONS = [
   ["cookset","Stainless steel cookware set","1 set per unit",fixed(1)],
   ["fpan","Non-stick frying pan","1 per unit",fixed(1)],
   ["cass","Casserole dish","1 per unit",fixed(1)],
-  ["sheet","Cookie sheet","1 per unit",fixed(1)],
+  ["sheet","Baking sheet","1 per unit",fixed(1)],
   ["mixb","Mixing bowls","1 set per unit",fixed(1)],
   ["colander","Colander","1 per unit",fixed(1)],
   ["strain","Strainer","1 per unit",fixed(1)],
@@ -274,7 +274,7 @@ const SECTIONS = [
   ["hangers","Clothes hangers","10 per guest",per("guests",10)],
   ["dryrack","Drying rack","1 per unit",fixed(1),"if no dryer",true]
  ]},
- {id:"work", name:"Work from home", added:true, items:[
+ {id:"work", name:"Workspace", added:true, items:[
   ["desk","Desk","1 per unit",fixed(1),"",true],
   ["chair","Desk chair","1 per unit",fixed(1),"",true],
   ["dlamp","Desk lamp","1 per unit",fixed(1),"",true]
@@ -309,7 +309,7 @@ function render(){
       sNeed+=need; sHave+=got; if(na||have>=need) sDone++;
       const st=na?["no","Not applicable"]:have>=need?["ok","Done"]:have>0?["part",(need-have)+" to get"]:["no","To get"];
       if(filter==="missing"&&(na||have>=need)) return; shown++;
-      rows+=`<tr class="${na?'is-na':have>=need?'is-ok':''}"><td><span class="iname">${name}</span>${added?`<span class="add">Added</span>`:""}${tag?`<span class="tag">${tag}</span>`:""}<button type="button" class="na-btn" data-na="${id}" aria-pressed="${na}" aria-label="${name}: not applicable">N/A</button><span class="rule">${na?"Not applicable to this unit":rule}</span></td>
+      rows+=`<tr class="${na?'is-na':have>=need?'is-ok':''}"><td><span class="iname">${name}</span>${added?`<span class="add">Added</span>`:""}${tag?`<span class="tag">${tag}</span>`:""}<button type="button" class="na-btn" data-na="${id}" aria-pressed="${na}" aria-label="${name}: not applicable">N/A</button><span class="rule">${na?"Not applicable to this property":rule}</span></td>
         <td class="num need">${na?"&ndash;":need}</td>
         <td class="num"><input class="have" type="number" min="0" max="999" inputmode="numeric" data-id="${id}" value="${na?"":state.have[id]??""}" placeholder="${na?"":"0"}" aria-label="Have: ${name}" ${na?"disabled":""}></td>
         <td class="st"><span class="status ${st[0]}">${st[1]}</span></td></tr>`;
@@ -317,10 +317,10 @@ function render(){
     totNeed+=sNeed; totHave+=sHave; totItems+=sec.items.length; totDone+=sDone;
     const pct=sNeed?Math.round(100*sHave/sNeed):0, all=sDone===sec.items.length;
     d.innerHTML=`<summary><span class="sec-title"><svg class="chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M9 6l6 6-6 6"/></svg><h3>${sec.name}</h3>${sec.added?`<span class="add">Added</span>`:""}</span>
-      <span class="sec-count ${all?'done':''}">${sDone} of ${sec.items.length} done</span>
+      <span class="sec-count ${all?'done':''}">${sDone} of ${sec.items.length} complete</span>
       <span class="bar" aria-hidden="true"><span style="width:${pct}%"></span></span></summary>
       ${sec.note?`<p class="sec-note">${sec.note}</p>`:""}
-      ${shown?`<table><thead><tr><th>Item</th><th class="num">Need</th><th class="num">Have</th><th class="st">Status</th></tr></thead><tbody>${rows}</tbody></table>`:`<div class="empty">Everything in this room is done.</div>`}`;
+      ${shown?`<table><thead><tr><th>Item</th><th class="num">Need</th><th class="num">Have</th><th class="st">Status</th></tr></thead><tbody>${rows}</tbody></table>`:`<div class="empty">All items in this room are complete.</div>`}`;
     d.addEventListener("toggle",()=>{state.open[sec.id]=d.open;save()});
     host.appendChild(d);
   });
