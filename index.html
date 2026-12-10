@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Flat to Scale Members App</title>
 <link rel="manifest" href="manifest.webmanifest">
-<meta name="theme-color" content="#17283F">
+<meta name="theme-color" content="#0B3A5A">
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -13,26 +13,26 @@
 <meta name="apple-mobile-web-app-title" content="Flat to Scale">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&family=Source+Sans+3:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet">
 <style>
 :root{
   /* Layout: app shell, left nav on desktop, bottom tab bar on phones */
-  --navy:#17283F; --teal:#4F8886; --teal-soft:#E3EEED;
-  --bg:#F4F6F8; --surface:#FFFFFF; --ink:#17283F; --muted:#5B6878; --line:#DCE2E8;
+  --navy:#0B3A5A; --teal:#0F8A82; --teal-soft:#E1F0EE;
+  --bg:#FBF6EE; --surface:#FFFFFF; --ink:#0B3A5A; --muted:#5B6878; --line:#E7E0D4;
   --lock:#9AA5B1; --good:#2F7D5B;
-  --display:"Sora", "Segoe UI", system-ui, sans-serif;
-  --body:"Source Sans 3", "Segoe UI", system-ui, sans-serif;
+  --display:"Inter","Helvetica Neue",Arial,sans-serif;
+  --body:"DM Sans",Arial,sans-serif;
   color-scheme: light;
 }
 @media (prefers-color-scheme: dark){
   :root:not([data-theme="light"]){
-    --bg:#0F1A29; --surface:#17283F; --ink:#E8EEF3; --muted:#A3B0BE; --line:#2A3D57;
-    --teal-soft:#21403F; --lock:#6C7A8A; --good:#5FBF93; color-scheme: dark;
+    --bg:#06202F; --surface:#0B3A5A; --ink:#E8EEF3; --muted:#A3B0BE; --line:#1B4A68;
+    --teal-soft:#0E4744; --lock:#6C7A8A; --good:#5FBF93; color-scheme: dark;
   }
 }
 :root[data-theme="dark"]{
-  --bg:#0F1A29; --surface:#17283F; --ink:#E8EEF3; --muted:#A3B0BE; --line:#2A3D57;
-  --teal-soft:#21403F; --lock:#6C7A8A; --good:#5FBF93; color-scheme: dark;
+  --bg:#06202F; --surface:#0B3A5A; --ink:#E8EEF3; --muted:#A3B0BE; --line:#1B4A68;
+  --teal-soft:#0E4744; --lock:#6C7A8A; --good:#5FBF93; color-scheme: dark;
 }
 *{box-sizing:border-box}
 [hidden]{display:none !important}
@@ -198,6 +198,7 @@ th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line);font-s
 }
 @media (max-width:760px) and (display-mode: standalone){.demo-bar{display:none}}
 @media (prefers-reduced-motion:no-preference){.bar span{transition:width .4s}}
+h1,h2{font-weight:600;letter-spacing:-.015em}
 </style>
 </head>
 <body>
@@ -305,20 +306,20 @@ th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line);font-s
 const RANK={basic:1,premium:2,full:3};
 const PLAN_NAME={basic:"Basic",premium:"Premium",full:"Full"};
 const PLANS=[
-  {id:"basic",price:"Price set by Zebo",items:["Property Onboarding and Listing Checklist, Cleaning Guide and Move-in Inspection Report","Course 1: Launch your first furnished rental","Monthly member email"]},
+  {id:"basic",price:"Price set by Zebo",items:["Property Profile Builder, Housekeeping Checklist and Move-in Inspection Report","Course 1: Launch your first furnished rental","Monthly member email"]},
   {id:"premium",price:"Price set by Zebo",items:["Everything in Basic","Furnishing and Inventory, Utilities and Wi-Fi Setup, Final Touches and Consumables checklists, Moodboard Generator and calculators","Course 2: Mid-term rentals (90+ nights)"]},
   {id:"full",price:"Price set by Zebo",items:["Everything in Premium","Booking.com and Vrbo Setup Guide","Welcome Book Builder and Welcome Letter","Course 3: Scaling to 5+ units","Quarterly business review with Zebo"]}
 ];
 // Zebo's toolkit list (Nov 10): 5 checklists and 6 tools. Plan per item is a guess for Zebo to confirm.
 const TOOLS=[
-  {id:"onboard",name:"Property Onboarding and Listing Checklist",desc:"A structured record of the property's size, exposure, access, parking, amenities and house rules, which generates the listing description.",plan:"basic",type:"Checklist",live:true,src:"tools/onboarding.html"},
+  {id:"onboard",name:"Property Profile Builder",desc:"A complete profile of the property (size, exposure, access, parking, amenities, house rules and photos) that produces a ready-to-publish listing.",plan:"basic",type:"Tool",live:true,src:"tools/onboarding.html"},
   {id:"listing",name:"Listing Publish Pack",desc:"Ready-to-paste listing content for monthly rental platforms, generated from the onboarded property.",hidden:true,plan:"full",type:"Tool",live:true,src:"tools/listing.html"},
   {id:"platforms",name:"Booking.com and Vrbo Setup Guide",desc:"Step-by-step channel set-up for Booking.com and Vrbo, with ready-to-paste listing content for each platform.",plan:"full",type:"Guide",live:true,src:"tools/platforms.html"},
   {id:"furnish",name:"Furnishing and Inventory Checklist",desc:"A room-by-room furnishing and inventory list, with quantities calculated for the property's bedrooms, beds and guest capacity.",plan:"premium",type:"Checklist",live:true,src:"tools/furnishing.html"},
   {id:"utilities",name:"Utilities and Wi-Fi Setup Checklist",desc:"Step-by-step set-up of electricity, gas, water and internet before arrival, with every provider contact and the guest Wi-Fi card in one place.",plan:"premium",type:"Checklist",live:true,src:"tools/utilities.html"},
   {id:"consumables",name:"Final Touches and Consumables Checklist",desc:"Guest amenities, toiletries, paper goods, cleaning supplies and starter pantry, with quantities calculated for the property and number of guests.",plan:"premium",type:"Checklist",live:true,src:"tools/consumables.html"},
   {id:"protect",name:"Chargeback Prevention Checklist",desc:"Five verification steps completed before move-in that protect the owner against payment disputes and chargebacks.",plan:"basic",type:"Checklist",inline:true},
-  {id:"cleaning",name:"Cleaning Guide",desc:"Housekeeping Standards and Procedures for Set-up, Bi-weekly / Mid-Stay and Turnover Cleaning, with scheduling guidance for each type.",plan:"basic",type:"Guide",live:true,src:"tools/cleaning.html"},
+  {id:"cleaning",name:"Housekeeping Checklist",desc:"Housekeeping Standards and Procedures for Set-up, Bi-weekly / Mid-Stay and Turnover Cleaning: a task checklist with scheduling guidance for each type.",plan:"basic",type:"Checklist",live:true,src:"tools/cleaning.html"},
   {id:"inspection",name:"Move-in Inspection Report",desc:"A room-by-room condition report with photos, signed by the owner and the guest at move-in.",plan:"basic",type:"Tool",live:true,src:"tools/movein.html"},
   {id:"calc",name:"Rental Profit Calculator",desc:"Monthly revenue, costs and profit for one unit.",plan:"premium",type:"Calculator"},
   {id:"startup",name:"Startup cost and payback calculator",desc:"What it costs to set up a unit and how many months until it pays back.",plan:"premium",type:"Calculator",soon:"11 Dec"},
@@ -498,7 +499,7 @@ function rememberMember(em){try{localStorage.setItem("f2s-member",em||"member@ex
 try{if(!localStorage.getItem("f2s-member")) rememberMember($("#email").value);}catch(e){}
 function wmStyle(){let m="member@example.com";try{m=localStorage.getItem("f2s-member")||m}catch(e){}
   const t=("Flat to Scale \u00B7 "+m+" \u00B7 Members only").replace(/&/g,"&amp;").replace(/</g,"&lt;");
-  const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="360" height="220"><text x="180" y="110" text-anchor="middle" transform="rotate(-28 180 110)" font-family="Segoe UI,Arial,sans-serif" font-size="15" font-weight="600" fill="#17283F" fill-opacity="0.07">${t}</text></svg>`;
+  const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="360" height="220"><text x="180" y="110" text-anchor="middle" transform="rotate(-28 180 110)" font-family="Segoe UI,Arial,sans-serif" font-size="15" font-weight="600" fill="#0B3A5A" fill-opacity="0.07">${t}</text></svg>`;
   return `background-image:url('data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg).replace(/'/g,"%27")}');background-repeat:repeat;background-size:360px 220px`;}
 // Open a step from Home: go to My tools and open it there
 function openTool(id){const t=TOOLS.find(x=>x.id===id); if(!has(t.plan)){upsell(t.plan,id,()=>openTool(id));return;}

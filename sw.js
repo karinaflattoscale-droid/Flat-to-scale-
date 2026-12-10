@@ -1,5 +1,5 @@
 // Keeps the app working offline. Change the version when you upload new files.
-const CACHE = "f2s-app-v22";
+const CACHE = "f2s-app-v23";
 const FILES = ["./", "index.html", "tools/", "tools/index.html", "tools/furnishing.html", "tools/onboarding.html", "tools/utilities.html", "tools/consumables.html", "tools/listing.html", "tools/cleaning.html", "tools/movein.html", "tools/platforms.html", "tools/welcome-book.html", "tools/welcome-letter.html",
   "manifest.webmanifest", "icons/icon-192.png", "icons/icon-512.png", "icons/apple-touch-icon.png"];
 self.addEventListener("install", e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES))); self.skipWaiting(); });
