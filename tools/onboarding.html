@@ -169,9 +169,9 @@ h1,h2{font-weight:600;letter-spacing:-.015em}
   <section class="panel out" aria-labelledby="out-h">
     <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
       <h2 id="out-h">Ready-to-Publish Listing</h2>
-      <div style="display:flex;flex-wrap:wrap;gap:8px"><button type="button" class="btn" id="zip">Download photos and text (.zip)</button><button type="button" class="btn solid" id="copy">Copy listing text</button></div>
+      <div style="display:flex;flex-wrap:wrap;gap:8px"><button type="button" class="btn" id="pdf">Save listing as PDF</button><button type="button" class="btn" id="zip">Download photos and text (.zip)</button><button type="button" class="btn solid" id="copy">Copy listing text</button></div>
     </div>
-    <p style="margin:6px 0 0;color:var(--muted);font-size:.92rem">Your complete listing, generated from the property profile: copy the text and upload the photos in this order to any listing platform. Private details (address, codes, spot numbers) are never included.</p>
+    <p style="margin:6px 0 0;color:var(--muted);font-size:.92rem">Your complete listing, generated from the property profile: copy the text and upload the photos in this order to any listing platform. Private details (address, codes, spot numbers) are never included, in the copied text, the .zip or the PDF.</p>
     <div id="missing" class="missing"></div>
     <div class="out-ph" id="outPhotos"></div>
     <div class="listing" id="listing"></div>
@@ -724,6 +724,71 @@ header.top p strong,header.top strong[style]{color:var(--navy)!important}}
   var d=document.createElement("div"); d.className="f2s-wm"; d.setAttribute("aria-hidden","true");
   d.style.backgroundImage='url("data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg)+'")';
   document.body.appendChild(d);
+})();
+</script>
+<!-- F2S Save PDF: listing with full-size photos, private details excluded -->
+<style>
+#pdfDoc{display:none}
+@media print{
+  body.f2s-pdf>*:not(#pdfDoc):not(.f2s-wm){display:none!important}
+  body.f2s-pdf{background:#fff!important;color:#1d2a36!important}
+  body.f2s-pdf #pdfDoc{display:block!important}
+  @page{size:auto;margin:14mm 13mm}
+}
+#pdfDoc{font-family:Inter,"Segoe UI",Arial,sans-serif;color:#1d2a36;background:#fff;font-size:11pt;line-height:1.5}
+#pdfDoc .pd-head{display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid #0F8A82;padding-bottom:8px;margin-bottom:14px}
+#pdfDoc .pd-head img{height:30px;width:auto}
+#pdfDoc .pd-head span{font-size:9pt;color:#5b6b78}
+#pdfDoc h1{font-size:18pt;color:#0B3A5A;margin:0 0 12px;line-height:1.25}
+#pdfDoc .pd-cover{margin:0 0 10px;break-inside:avoid}
+#pdfDoc .pd-cover img{width:100%;max-height:115mm;object-fit:cover;border-radius:6px;display:block}
+#pdfDoc .pd-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#pdfDoc figure{margin:0;break-inside:avoid;page-break-inside:avoid}
+#pdfDoc .pd-grid img{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:5px;display:block}
+#pdfDoc figcaption{font-size:8.5pt;color:#5b6b78;margin-top:2px}
+#pdfDoc h2{font-size:12pt;color:#0B3A5A;margin:16px 0 6px;break-after:avoid}
+#pdfDoc .pd-text{break-before:page}
+#pdfDoc .pd-text h3{font-size:14pt;color:#0B3A5A;margin:0 0 10px}
+#pdfDoc .pd-text h4{font-size:9.5pt;text-transform:uppercase;letter-spacing:.05em;color:#0F8A82;margin:12px 0 3px;break-after:avoid}
+#pdfDoc .pd-text p{margin:0}
+#pdfDoc .pd-text ul{margin:0;padding-left:18px}
+#pdfDoc .pd-text>div{break-inside:avoid}
+#pdfDoc .pd-foot{margin-top:18px;border-top:1px solid #e4dccd;padding-top:6px;font-size:8pt;color:#5b6b78}
+#pdfDoc.nophotos .pd-text{break-before:auto}
+</style>
+<div id="pdfDoc" aria-hidden="true"></div>
+<script>
+(function(){
+  const btn=document.getElementById("pdf"); if(!btn) return;
+  const doc=document.getElementById("pdfDoc");
+  const e=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+  async function build(){
+    renderListing();
+    const logo=(document.querySelector(".logobar img")||{}).src||"";
+    const ph=(state.photos||[]).filter(p=>phURL[p.id]);
+    const title=(document.querySelector("#listing h3")||{}).textContent||"Property listing";
+    const cap=(p,i)=>`${i===0?"Cover photo":"Photo "+(i+1)}${p.l?": "+e(p.l):""}`;
+    let h=`<div class="pd-head">${logo?`<img src="${logo}" alt="Flat to Scale">`:"<strong>Flat to Scale</strong>"}<span>Ready-to-Publish Listing &middot; ${new Date().toLocaleDateString()}</span></div>`;
+    h+=`<h1>${e(title)}</h1>`;
+    if(ph.length){
+      h+=`<figure class="pd-cover"><img src="${phURL[ph[0].id]}" alt=""><figcaption>${cap(ph[0],0)}</figcaption></figure>`;
+      if(ph.length>1) h+=`<h2>Photos, in display order</h2><div class="pd-grid">${ph.slice(1).map((p,j)=>`<figure><img src="${phURL[p.id]}" alt=""><figcaption>${cap(p,j+1)}</figcaption></figure>`).join("")}</div>`;
+    }
+    const lst=document.getElementById("listing").cloneNode(true);
+    const t3=lst.querySelector("h3"); if(t3) t3.remove();
+    h+=`<div class="pd-text">${lst.innerHTML}</div>`;
+    h+=`<div class="pd-foot">Listing text and photos only. Private details (address, codes, spot numbers) are not included. Prepared with the Flat to Scale Property Profile Builder.</div>`;
+    doc.innerHTML=h;
+    doc.classList.toggle("nophotos",!ph.length);
+    await Promise.all([...doc.querySelectorAll("img")].map(i=>i.decode?i.decode().catch(()=>{}):Promise.resolve()));
+  }
+  btn.addEventListener("click",async()=>{
+    btn.disabled=true;
+    try{await build();document.body.classList.add("f2s-pdf");setTimeout(()=>window.print(),50)}
+    catch(err){toast("The PDF could not be prepared. Try again.");btn.disabled=false}
+  });
+  window.addEventListener("afterprint",()=>{document.body.classList.remove("f2s-pdf");btn.disabled=false});
+  window.f2sBuildPdf=build;
 })();
 </script>
 </body>
