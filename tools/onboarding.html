@@ -225,7 +225,7 @@ const SECTIONS=[
   {k:"guests",t:"num",l:"Max guests",lst:1},
   {k:"work",t:"sel",l:"Dedicated workspace",o:["Yes, desk and chair","Dining table only","No"],lst:1},
   {k:"built",t:"text",l:"Year built or last renovated",h:"Optional"},
-  {k:"best",t:"multi",l:"Best suited for",o:["Traveling nurses","Corporate stays","Relocation","Insurance housing","Students and interns","Remote workers"],lst:1,w:1}
+  {k:"best",t:"multi",l:"Best suited for",o:["Short-term rentals","Vacation rentals"],lst:1,w:1}
  ]},
  {id:"light",name:"Light and exposure",note:"Exposure is the direction the windows face. Confirm it with a compass app held at the main window.",fields:[
   {k:"faces",t:"multi",l:"Windows face",o:["North","East","South","West"],lst:1},
@@ -240,7 +240,7 @@ const SECTIONS=[
   {k:"entry",t:"sel",l:"Unit entry",o:["Smart lock with code","Keypad lock","Lockbox with key","Key handover in person","Front desk or concierge"],lst:1},
   {k:"bldg",t:"text",l:"Building entry",h:"Fob, gate code, buzzer",prv:1},
   {k:"keys",t:"text",l:"Spare keys and fobs: quantity and storage location",prv:1},
-  {k:"mail",t:"text",l:"Mailbox location and key",h:"Guests staying 90+ nights receive mail"},
+  {k:"mail",t:"text",l:"Mailbox location and key",h:"Optional. Needed only if guests receive packages"},
   {k:"pkg",t:"text",l:"Package delivery spot",h:"Lockers, mailroom, front door",lst:1},
   {k:"arrive",t:"area",l:"Arrival directions",h:"Entrance, elevator and route to the unit",w:1}
  ]},
@@ -280,7 +280,7 @@ const SECTIONS=[
   {k:"safety",t:"text",l:"Fire extinguisher and first aid kit location"},
   {k:"maint",t:"text",l:"Maintenance contact",h:"Host, landlord or building maintenance",prv:1}
  ]},
- {id:"area",name:"Neighborhood guide",note:"A 90+ night guest lives in the area rather than visits. Include walking or driving times.",fields:[
+ {id:"area",name:"Neighborhood guide",note:"Guests want restaurants, beaches, attractions, transport and groceries nearby. Include walking or driving times.",fields:[
   {k:"grocery",t:"text",l:"Grocery store",lst:1},
   {k:"pharm",t:"text",l:"Pharmacy",lst:1},
   {k:"hosp",t:"text",l:"Hospital or urgent care",lst:1},
@@ -288,7 +288,7 @@ const SECTIONS=[
   {k:"coffee",t:"text",l:"Coffee, food and parks",lst:1,w:1}
  ]},
  {id:"rules",name:"Rules and documentation",fields:[
-  {k:"allowed",t:"sel",l:"Stays of 90+ nights allowed by lease, HOA and city",o:["Yes, confirmed in writing","Yes, verbally only","Not checked yet"],prv:1},
+  {k:"allowed",t:"sel",l:"Short-term rentals allowed by lease, HOA and city",o:["Yes, confirmed in writing","Yes, verbally only","Not checked yet"],prv:1},
   {k:"minstay",t:"num",l:"Minimum stay (nights)",lst:1},
   {k:"pets",t:"text",l:"Pets",h:"e.g. no pets, or dogs under 25 lb with fee",lst:1},
   {k:"smoke",t:"sel",l:"Smoking",o:["No smoking anywhere","Outside only, in marked areas"],lst:1},
@@ -305,7 +305,7 @@ const SECTIONS=[
 ];
 
 const SAMPLE={
- nick:"Sample: Linden Court 3C",addr:"(sample) 214 Linden Ave, unit 3C",area:"Riverside",ptype:"Apartment",size:"920",floor:"3rd of 4",elev:"Yes",bedrooms:"2",beds:"Queen in main bedroom, full in second bedroom",baths:"1",guests:"3",work:"Yes, desk and chair",built:"1998, renovated 2024",best:["Traveling nurses","Corporate stays","Remote workers"],
+ nick:"Sample: Linden Court 3C",addr:"(sample) 214 Linden Ave, unit 3C",area:"Riverside",ptype:"Apartment",size:"920",floor:"3rd of 4",elev:"Yes",bedrooms:"2",beds:"Queen in main bedroom, full in second bedroom",baths:"1",guests:"3",work:"Yes, desk and chair",built:"1998, renovated 2024",best:["Short-term rentals","Vacation rentals"],
  faces:["South","West"],mainface:"South-west",sun:"Afternoon sun",view:"Courtyard trees",noise:"Very quiet",climate:"Central air and heat",lightnote:"Second bedroom faces west and gets strong sun after 4 pm: blackout curtains needed.",
  entry:"Smart lock with code",bldg:"Fob for the main door",keys:"2 fobs and 1 mailbox key, in the kitchen drawer",mail:"Lobby, box 3C, small key on the ring",pkg:"Package lockers in the lobby, code sent by text",arrive:"Main door on Linden Ave. Elevator straight ahead, 3rd floor, turn left, last door on the right.",
  trashloc:"Trash chute in the small room next to the elevator, on every floor",recyc:"Blue bins in the garage, level P1, by door B",pickup:"Chute open 7 am to 10 pm. Pickup Monday and Thursday",bulky:"Flatten boxes and leave them by the blue bins. Furniture: call the building office",compost:"No",inbins:"Kitchen trash and recycling bin, one bin in the bathroom",
@@ -313,7 +313,7 @@ const SAMPLE={
  a_laundry:{s:"In the unit",d:"Full-size washer and dryer in the hall closet"},a_gym:{s:"In the building",d:"Ground floor past the mailroom, fob access 5 am to 11 pm"},a_pool:{s:"In the community",d:"Shared outdoor pool behind building B, May to September, 8 am to 9 pm"},a_cowork:{s:"In the building",d:"2nd floor lounge with desks and Wi-Fi, 6 am to 10 pm"},a_outdoor:{s:"In the community",d:"Courtyard with two gas grills, between buildings A and B"},a_pet:{s:"Not available",d:""},a_storage:{s:"Not available",d:""},a_office:{s:"In the community",d:"Leasing office at the front gate, weekdays 9 am to 5 pm"},
  wifi:"500 Mbps fiber, tested",router:"Living room, on the TV console",thermo:"Hallway, next to the bathroom door",breaker:"Hall closet, left wall behind the dryer",water:"Under the kitchen sink",safety:"Extinguisher and first aid kit under the kitchen sink",maint:"Building maintenance via the leasing office, then owner",
  grocery:"Grocery store, 6 min walk",pharm:"Pharmacy, 8 min walk",hosp:"Regional medical center, 10 min drive. Urgent care, 5 min drive",work_near:"University campus 15 min drive, downtown offices 20 min by light rail",coffee:"Two coffee shops on the corner, riverside park and trail 5 min walk",
- allowed:"Yes, confirmed in writing",minstay:"90",pets:"Dogs under 25 lb with a pet fee",smoke:"No smoking anywhere",quiet:"Quiet hours 10 pm to 7 am",
+ allowed:"Yes, confirmed in writing",minstay:"2",pets:"Dogs under 25 lb with a pet fee",smoke:"No smoking anywhere",quiet:"Quiet hours 10 pm to 7 am",
  d_lease:true,d_ins:true,d_hoa:true,s_living:true,s_kitchen:true,s_bed:true,s_bath:true,s_work:true,s_view:true,p_land:true
 };
 
