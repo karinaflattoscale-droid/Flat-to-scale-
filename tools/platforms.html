@@ -157,7 +157,6 @@ h1,h2{font-weight:600;letter-spacing:-.015em}
       <li><strong>Vrbo</strong> (Expedia Group's vacation rental platform) allows a refundable damage deposit of up to $5,000 and shares the guest's email and phone number once a booking is accepted.</li>
       <li>Both platforms are free to join; commission applies only to confirmed bookings.</li>
     </ul>
-    <p class="flagline"><span class="flag">To check</span> Demand for 90+ night stays on these platforms is not yet tested. Start with one property and review results.</p>
   </section>
 
   <section class="panel" aria-labelledby="src-h" style="margin-top:14px">
@@ -202,11 +201,11 @@ const DET=[
  ["beds","Beds","text","e.g. Queen bed in the bedroom"],["wifi","Internet","text"],["work","Desk or workspace","text"],
  ["laundry","Laundry","text"],["parking","Parking","text"],
  ["amen","Building extras","area","One per line, e.g. Pool"],["near","Nearby","area","One per line"],
- ["rent","Monthly rent ($)","number"],["deposit","Damage deposit ($)","number","Often one month's rent"],
- ["avail","Available from","date"],["minstay","Minimum stay (nights)","number","Members rent for 90+ nights"],
+ ["rate","Nightly rate ($)","number"],["deposit","Damage deposit ($)","number","Set per property"],
+ ["avail","Available from","date"],["minstay","Minimum stay (nights)","number","Typically 1 to 3 nights"],
  ["pets","Pets","text","e.g. No pets"],["smoke","Smoking","text","e.g. No smoking"],["quiet","Quiet hours","text","e.g. 10 PM to 8 AM"]
 ];
-const DOMUS={nick:"Domus, Miami (test)",ptype:"Apartment",area:"",city:"Miami, FL",street:"",zip:"",bedrooms:"1",baths:"1",size:"750",guests:"2",beds:"Queen bed",wifi:"500 Mbps internet",work:"Desk and chair",laundry:"Washer and dryer in the apartment",parking:"1 garage spot",amen:"Pool\nFitness center\nPackage room",near:"Hospital, 10 min drive\nDowntown offices, 15 min drive\nGrocery store, 5 min walk",rent:"3400",deposit:"3400",avail:"2026-12-01",minstay:"90",pets:"Ask first",smoke:"No smoking",quiet:"10 PM to 8 AM"};
+const DOMUS={nick:"Domus, Miami (test)",ptype:"Apartment",area:"",city:"Miami, FL",street:"",zip:"",bedrooms:"1",baths:"1",size:"750",guests:"2",beds:"Queen bed",wifi:"500 Mbps internet",work:"Desk and chair",laundry:"Washer and dryer in the apartment",parking:"1 garage spot",amen:"Pool\nFitness center\nPackage room",near:"Hospital, 10 min drive\nDowntown offices, 15 min drive\nGrocery store, 5 min walk",rate:"",deposit:"",avail:"2026-12-01",minstay:"2",pets:"Ask first",smoke:"No smoking",quiet:"10 PM to 8 AM"};
 
 /* Steps. flag = we could not confirm it on the site's own pages. copy = ready-to-paste text. */
 const SITES={
@@ -217,11 +216,11 @@ const SITES={
   {id:"b4",t:"Amenities",d:"Select every amenity the property and building offer, using this list as a reference.",copy:["amenities"]},
   {id:"b5",t:"Listing title and description",d:"Paste the title and description. Both can be edited later.",copy:["title","desc"]},
   {id:"b6",t:"Listing photos",d:"Upload well-lit photos of every room and the exterior, starting with the living room. Professional photography is recommended."},
-  {id:"b7",t:"Pricing",d:"Booking.com requires a nightly rate. Use the nightly rate below so that a full month equals the monthly rent.",tip:"price"},
-  {id:"b8",t:"Length-of-stay settings",d:"Booking.com accepts stays of up to 30 nights by default. Go to Policies, then \"30+ night stays (monthly stays)\", and select 90 nights, the maximum length of a single booking.",flag:"Booking.com allows a minimum stay of up to 31 nights, not 90, so shorter bookings remain possible. Zebo to decide how to handle this."},
+  {id:"b7",t:"Pricing",d:"Booking.com requires a nightly rate. Enter the nightly rate from the property details. You can change the rate for specific dates later in the calendar.",tip:"price"},
+  {id:"b8",t:"Minimum stay",d:"Set the minimum number of nights per booking, typically 1 to 3 nights for short-term and vacation stays."},
   {id:"b9",t:"Damage deposit",d:"Under Policies, enable the damage deposit and enter the amount. The host collects and refunds it directly.",tip:"deposit",flag:"Booking.com also offers its own damage program, but payment is not guaranteed and coverage is limited."},
   {id:"b10",t:"House rules",d:"Paste the house rules so every guest reviews them before booking.",copy:["rules"]},
-  {id:"b11",t:"Guest requirements",d:"Require guests to have a verified phone number or billing address before booking. Enable this setting.",flag:"No ID verification setting was found. Zebo to confirm ID verification for extended stays."},
+  {id:"b11",t:"Guest requirements",d:"Require guests to have a verified phone number or billing address before booking. Enable this setting.",flag:"No ID verification setting was found. Zebo to confirm how to handle guest ID."},
   {id:"b12",t:"Payout settings",d:"Select Payments by Booking.com, so the platform collects the guest's payment and pays it out to you. Payouts are daily and the payment fee is waived for 2026. Add your bank details.",ready:["Bank account and routing number"],flag:"The commission rate is shown on the agreement page before signing; US hosts report about 15%."},
   {id:"b13",t:"Tax and legal details",d:"Booking.com verifies the host's identity and may request ID and proof of ownership or management authority.",ready:["Your photo ID","Proof of ownership, e.g. a tax bill or deed"],tip:"tax"},
   {id:"b14",t:"Final review and open for bookings",d:"Review the listing, calendar and pricing, then open the property for bookings."}
@@ -233,7 +232,7 @@ const SITES={
   {id:"v4",t:"Amenities",d:"Select every amenity the property and building offer.",copy:["amenities"]},
   {id:"v5",t:"Listing title and description",d:"Paste the title and description.",copy:["title","desc"]},
   {id:"v6",t:"Listing photos",d:"Upload well-lit photos of every room and the exterior, starting with the living room."},
-  {id:"v7",t:"Pricing and minimum stay",d:"Enter the rate and set the minimum stay to the required number of nights.",tip:"price",flag:"A 90-night minimum stay on Vrbo is not yet confirmed. Test it on the listing."},
+  {id:"v7",t:"Pricing and minimum stay",d:"Enter the nightly rate and set the minimum stay, typically 1 to 3 nights.",tip:"price"},
   {id:"v8",t:"Refundable damage deposit",d:"Select a refundable damage deposit and enter the amount, up to $5,000. Vrbo places a hold on the guest's card. Report any damage within 14 days of check-out.",tip:"deposit"},
   {id:"v9",t:"House rules and rental agreement",d:"Paste the house rules. Vrbo allows a custom rental agreement for the guest to accept.",copy:["rules"],flag:"Zebo to share the rental agreement we recommend."},
   {id:"v10",t:"Guest information",d:"Once a booking is accepted, Vrbo shares the guest's email and phone number. Vrbo also verifies the identity of some guests.",flag:"Requesting guest ID directly does not appear to be restricted. Zebo to confirm."},
@@ -256,18 +255,18 @@ function fromOnboarding(){
   const lau=v.a_laundry&&v.a_laundry.s&&v.a_laundry.s!=="Not available"?(v.a_laundry.d||v.a_laundry.s):"";
   return {nick:v.nick||"",ptype:v.ptype||"Apartment",area:v.area||"",street:v.addr||"",bedrooms:v.bedrooms||"",baths:v.baths||"",size:v.size||"",guests:v.guests||"",beds:v.beds||"",
     work:v.work||"",wifi:v.wifi||"",laundry:lau,parking:[v.ptypeP,v.spot].filter(Boolean).join(", "),amen:A.join("\n"),near,
-    pets:v.pets||"",smoke:v.smoke||"",quiet:v.quiet||"",minstay:v.minstay||"90",sample:!!o.sample};
+    pets:v.pets||"",smoke:v.smoke||"",quiet:v.quiet||"",minstay:v.minstay||"2",sample:!!o.sample};
 }
 function fromListing(){let l=null;try{l=JSON.parse(localStorage.getItem(LST))}catch(e){}
   if(!l||!l.v) return {}; const v=l.v,out={};
-  ["city","street","zip","rent","deposit","avail","minstay"].forEach(k=>{if(v[k])out[k]=v[k]}); return out;}
+  ["city","street","zip","deposit","avail"].forEach(k=>{if(v[k])out[k]=v[k]}); return out;}
 function load(kind){
   if(kind==="onb"){const d=fromOnboarding();
     if(!d){toast("No apartment details on this device yet");return;}
     const L=fromListing(); const m={...d}; for(const k in L){if(!String(m[k]||"").trim()||k!=="minstay")m[k]=L[k]||m[k];}
     st.v={...st.v,...m}; st.src=d.sample?"onb-sample":"onb";}
   else if(kind==="domus"){st.v={...DOMUS}; st.src="domus";}
-  else {st.v={minstay:"90",ptype:"Apartment"}; st.src="blank";}
+  else {st.v={minstay:"2",ptype:"Apartment"}; st.src="blank";}
   save(); render();
 }
 function field(f){
@@ -291,15 +290,15 @@ function texts(){
   const v=st.v,br=+v.bedrooms||0,type=String(v.ptype||"apartment").toLowerCase();
   const place=[v.area,v.city].filter(Boolean).join(", ")||"[area]";
   const brTxt=br?`${br}-bedroom`:(v.ptype==="Studio"?"studio":"[bedrooms]");
-  const nights=v.minstay||"90";
+  const nights=v.minstay||"2";
   const nearL=lines(v.near),amenL=lines(v.amen);
   const feat=[v.beds,v.wifi&&`Internet: ${v.wifi}`,v.work&&`Workspace: ${v.work}`,v.laundry,v.parking&&`Parking: ${v.parking}`].filter(Boolean);
   const T={};
   T.where=[v.street||"[street address]",[v.city||"[city, state]",v.zip].filter(Boolean).join(" ")].join(", ");
   T.rooms=[`Type: ${v.ptype||"Apartment"} (whole place)`,`Bedrooms: ${v.bedrooms||"[ ]"}`,`Bathrooms: ${v.baths||"[ ]"}`,v.beds&&`Beds: ${v.beds}`,v.size&&`Size: ${v.size} sq ft`,`Most guests: ${v.guests||"[ ]"}`].filter(Boolean).join("\n");
   T.amenities=[...feat,...amenL].join("\n");
-  T.title=`Furnished ${brTxt} ${type} in ${place} for monthly stays`;
-  T.desc=[`Fully furnished ${brTxt}${v.baths?`, ${v.baths}-bathroom`:""} ${type}${v.size?` (${v.size} sq ft)`:""} in ${place}. Ready to move in, with everything you need for a stay of ${nights} nights or more${v.guests?`, for up to ${v.guests} guests`:""}.`,
+  T.title=`Furnished ${brTxt} ${type} in ${place}`;
+  T.desc=[`Fully furnished ${brTxt}${v.baths?`, ${v.baths}-bathroom`:""} ${type}${v.size?` (${v.size} sq ft)`:""} in ${place}, with everything you need for a comfortable stay${v.guests?`, for up to ${v.guests} guests`:""}.`,
     feat.length?"In the apartment:\n"+feat.map(x=>"- "+x).join("\n"):"",
     amenL.length?"In the building:\n"+amenL.map(x=>"- "+x).join("\n"):"",
     nearL.length?"Nearby:\n"+nearL.map(x=>"- "+x).join("\n"):"",
@@ -307,10 +306,9 @@ function texts(){
   T.rules=[`Minimum stay: ${nights} nights.`,v.deposit?`A refundable damage deposit of ${money(v.deposit)} is required.`:"A refundable damage deposit is required.",
     `Most guests: ${v.guests||"[ ]"}. Only guests on the booking may stay.`,v.pets?`Pets: ${v.pets}.`:"",v.smoke?`Smoking: ${v.smoke}.`:"",v.quiet?`Quiet hours: ${v.quiet}.`:"",
     "No parties or events.","Please report any damage or malfunction the same day."].filter(Boolean).join("\n");
-  const night=v.rent?Math.round(+v.rent*12/365):0;
-  T.priceTip=v.rent?`A monthly rent of ${money(v.rent)} equals about <strong>${money(night)} per night</strong> (rent × 12 ÷ 365). The platform adds its own guest fees.`:"Enter the monthly rent in the property details above to calculate the nightly rate.";
-  T.depositTip=v.deposit?`Recommended: <strong>${money(v.deposit)}</strong>, the deposit in your property details.`:"Enter the deposit in the property details above. One month's rent is standard.";
-  T.taxTip=`<strong>Florida:</strong> stays of 6 months or less pay 6% state sales tax plus the county's tourist tax. Each apartment needs its own registration with the Florida Department of Revenue. Stays over 6 months on a written lease are tax free. <a href="https://www.floridarevenue.com/Forms_library/current/brochure/gt800034.pdf" target="_blank" rel="noopener">Florida's guide</a> <span class="flag">To check</span> whether the website collects this tax for you.`;
+  T.priceTip=v.rate?`Nightly rate: <strong>${money(v.rate)}</strong>. The platform adds its own guest fees.`:"Enter the nightly rate in the property details above.";
+  T.depositTip=v.deposit?`Recommended: <strong>${money(v.deposit)}</strong>, the deposit in your property details.`:"Enter the damage deposit in the property details above.";
+  T.taxTip=`<strong>Florida:</strong> stays of 6 months or less pay 6% state sales tax plus the county's tourist tax. Each apartment needs its own registration with the Florida Department of Revenue. <a href="https://www.floridarevenue.com/Forms_library/current/brochure/gt800034.pdf" target="_blank" rel="noopener">Florida's guide</a> <span class="flag">To check</span> whether the website collects this tax for you.`;
   return T;
 }
 const COPYLBL={where:"Address",rooms:"Rooms and beds",amenities:"What the apartment has (one per line)",title:"Title",desc:"Description",rules:"House rules"};
@@ -348,7 +346,7 @@ function prog(id){const s=SITES[id];return {n:s.steps.length,d:s.steps.filter(x=
 function copy(t){(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>toast("Copied")).catch(()=>{const a=document.createElement("textarea");a.value=t;document.body.appendChild(a);a.select();try{document.execCommand("copy");toast("Copied")}catch(e){toast("Select the text and copy it")}a.remove();});}
 let tt;function toast(m){const e=$("toast");e.textContent=m;e.hidden=false;clearTimeout(tt);tt=setTimeout(()=>e.hidden=true,1600);}
 function render(){
-  const n=$("srcNote"),msg={domus:"Test property: Domus, Miami. All figures are examples. Enter Domus's actual details before publishing.",onb:"Filled from the Property Profile Builder. Review the rent, deposit and address below.","onb-sample":"Filled from the fictitious sample property. Complete your own property details first, or load the Domus test property.",blank:"Blank. Complete the details below."}[st.src];
+  const n=$("srcNote"),msg={domus:"Test property: Domus, Miami. All figures are examples. Enter Domus's actual details before publishing.",onb:"Filled from the Property Profile Builder. Review the nightly rate, deposit and address below.","onb-sample":"Filled from the fictitious sample property. Complete your own property details first, or load the Domus test property.",blank:"Blank. Complete the details below."}[st.src];
   n.hidden=!msg; n.textContent=msg||"";
   if(st.src==="blank"||st.src==="onb") $("detBox").open=true;
   renderFields(); renderSteps();
