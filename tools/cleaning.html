@@ -200,7 +200,7 @@ h1,h2{font-weight:600;letter-spacing:-.015em}
    extra = {k, ph, type} adds a small input under the task. */
 const MODES={S:"Set-up Cleaning",M:"Bi-weekly / Mid-Stay Cleaning",T:"Turnover Cleaning"};
 const SCHED={
- S:"Scheduled once the property set-up is complete (furnishing, repairs and installations finished), before the listing photos and the first guest's arrival, allowing time for a final inspection and any corrective actions. (Proposed standard: Zebo to confirm.)",
+ S:"Scheduled once the property set-up is complete (furnishing, repairs and installations finished), before the listing photos and the first guest's arrival, allowing time for a final inspection and any corrective actions.",
  M:"Scheduled before or during an extended guest stay, according to the agreed housekeeping frequency, with advance coordination with the guest.",
  T:"Scheduled after the guest's departure and before the next guest's arrival, allowing sufficient time for cleaning, inspection and any necessary corrective actions."
 };
@@ -287,7 +287,7 @@ const SECTIONS=[
   ["d_filter","MT","HVAC filter inspected and replaced if required",""],
   ["d_report","SMT","Findings recorded below and reported to the owner",""]
  ]},
- {id:"policy",name:"Mid-Stay Housekeeping Policy",policy:true,only:"M",note:"Define the housekeeping frequency and fee before the guest books, and state them in the listing and the lease agreement."},
+ {id:"policy",name:"Mid-Stay Housekeeping Policy",policy:true,only:"M",note:"Define the housekeeping frequency before the guest books, and state it in the listing and the house rules."},
  {id:"last",name:"Final Inspection",steps:[
   ["z_bulbs","SMT","All lights and lamps working","Replace failed bulbs or report them to the owner"],
   ["z_odor","SMT","Property fresh and odor-free",""],
@@ -301,8 +301,7 @@ const SECTIONS=[
  ]}
 ];
 const POLICY=[
- ["often","Housekeeping frequency",["Bi-weekly (every 2 weeks)","Every 3 to 4 weeks","Once per stay","On guest request only"]],
- ["pay","Housekeeping fee",["Included in the rent","One cleaning included, additional cleanings charged","Charged per cleaning"]]
+ ["often","Housekeeping frequency",["Bi-weekly (every 2 weeks)","Mid-Stay (once during the stay)","Mid-Stay (on guest request)"]]
 ];
 
 const KEY="f2s-cleaning-v2";
@@ -310,6 +309,9 @@ const fresh=()=>({apt:"",who:"",day:"",mode:"T",v:{S:{},M:{},T:{}},x:{S:{},M:{},
 let state=fresh();
 try{const s=JSON.parse(localStorage.getItem(KEY));if(s)state=Object.assign(state,s)}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){}};
+/* saved answers from the earlier frequency list */
+const POL_OLD={"Once per stay":"Mid-Stay (once during the stay)","On guest request only":"Mid-Stay (on guest request)"};
+if(state.pol&&POL_OLD[state.pol.often]){state.pol.often=POL_OLD[state.pol.often];save();}
 let filter="all";
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
@@ -319,7 +321,7 @@ const isNA=k=>!!state.na[k];
 const naB=(k,l)=>`<button type="button" class="na-btn" data-na="${k}" aria-pressed="${isNA(k)}" aria-label="${esc(l)}: not applicable">N/A</button>`;
 const stepsFor=sec=>(sec.steps||[]).filter(s=>s[1].includes(M()));
 const stepDone=k=>isNA(k)||!!V()[k];
-const polDone=()=>POLICY.every(([k])=>!!state.pol[k]);
+const polDone=()=>POLICY.every(([k,,opts])=>opts.includes(state.pol[k]));
 
 function stepHTML([k,_m,t,h,...ex]){
   const on=!!V()[k], na=isNA(k);
@@ -328,7 +330,7 @@ function stepHTML([k,_m,t,h,...ex]){
   return `<div class="it${on&&!na?" on":""}${na?" isna":""}"><div style="flex:1"><label><input type="checkbox" data-ck="${k}" ${on&&!na?"checked":""} ${na?"disabled":""}><span><span class="t">${esc(t)}</span>${h?`<small>${esc(h)}</small>`:""}</span></label>${extras}</div>${naB(k,t)}</div>`;
 }
 function policyHTML(){
-  return `<div class="policy">${POLICY.map(([k,l,opts])=>`<div class="field"><label for="pol_${k}">${l} <span class="sugg">Zebo to confirm</span></label><select id="pol_${k}" data-pol="${k}"><option value="">Select</option>${opts.map(o=>`<option ${state.pol[k]===o?"selected":""}>${o}</option>`).join("")}</select></div>`).join("")}</div>`;
+  return `<div class="policy">${POLICY.map(([k,l,opts])=>`<div class="field"><label for="pol_${k}">${l}</label><select id="pol_${k}" data-pol="${k}"><option value="">Select</option>${opts.map(o=>`<option ${state.pol[k]===o?"selected":""}>${o}</option>`).join("")}</select></div>`).join("")}</div>`;
 }
 function render(){
   document.querySelectorAll("[data-mode]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.mode===M()));
